@@ -2,19 +2,50 @@
 {% block titulo %}Mi Perfil - Re:Code{% endblock %}
 
 {% block contenido %}
-<h1>Mi Perfil</h1>
-<h2>{{ datos.nombre }} · ₿ {{ datos.bitcoins }}</h2>
-
-<div class="lista">
-    {% for materia in materias %}
-    <div class="lista-item {% if materia.examen_aprobado %}completado{% endif %}">
-        <span>{{ materia.nombre }}</span>
-        <span class="etiqueta">
-            {{ materia.resueltos }}/{{ materia.total }} retos{% if materia.examen_aprobado %} · examen ✓{% endif %}
-        </span>
-    </div>
-    {% endfor %}
+<div class="barra-alumno">
+  <a href="{% url 'mapa:inicio' %}" title="Regresar al mapa">← Volver</a>
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="enlace">Cerrar sesión</button>
+  </form>
 </div>
 
-<a href="{% url 'mapa:inicio' %}" class="btn-regresar" title="Regresar">←</a>
+<h1>Mi perfil</h1>
+
+<h2>Datos del alumno</h2>
+<div class="lista">
+  <div class="lista-item">
+    <span>Nombre</span>
+    <span>{{ datos.nombre }}</span>
+  </div>
+  <div class="lista-item">
+    <span>Bitcoins actuales</span>
+    <span>₿ {{ datos.bitcoins }}</span>
+  </div>
+</div>
+
+<h2>Progreso de retos</h2>
+<div class="lista">
+  <div class="lista-item">
+    <span>Retos completados</span>
+    <span>{{ totales.retos_resueltos }} de {{ totales.retos_total }}</span>
+  </div>
+  <div class="lista-item">
+    <span>Exámenes aprobados</span>
+    <span>{{ totales.examenes_aprobados }} de {{ totales.examenes_total }}</span>
+  </div>
+</div>
+
+<h2>Progreso por materia</h2>
+<div class="lista">
+  {% for materia in materias %}
+  <div class="lista-item{% if materia.examen_aprobado %} completado{% endif %}">
+    <span>{{ materia.nombre }}</span>
+    <span class="etiqueta">
+      {{ materia.resueltos }}/{{ materia.total }} retos ·
+      {% if not materia.tiene_examen %}sin examen{% elif materia.examen_aprobado %}examen aprobado ✓{% else %}examen pendiente{% endif %}
+    </span>
+  </div>
+  {% endfor %}
+</div>
 {% endblock %}
