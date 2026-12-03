@@ -570,3 +570,124 @@ a.mony:hover, a.mony:hover .valor { color: #fff; }
 .estado-bloque .aliado { color: var(--texto-2); }
 .estado-bloque .aliado b { color: #6fb6ff; font-weight: 400; }
 .estado-bloque .aliado[hidden] { display: none; }
+
+/* =========================================================
+   MÓVIL / PANTALLAS ANGOSTAS (hasta 900px)
+   En escritorio el mapa es un lienzo fijo de 1536x1024 escalado a la
+   ventana. En pantallas angostas ese escalado deja todo diminuto, así que
+   aquí se cambia a una columna con scroll: encabezado, mapa, tira de
+   edificios (desliza de lado), detalle con el botón ENTRAR y configuración.
+   ========================================================= */
+@media (max-width: 900px) {
+    html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    #escenario {
+        position: relative; left: auto; top: auto;
+        width: 100%; height: auto; min-height: 100vh; min-height: 100dvh;
+        transform: none;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "logo    mony"
+            "ia      ia"
+            "mapa    mapa"
+            "lista   lista"
+            "detalle detalle"
+            "config  config";
+        gap: 12px;
+        align-content: start;
+        padding: 14px 12px 20px;
+        overflow: hidden;
+    }
+
+    /* El decorado de escritorio sobra y pesa en el celular */
+    .fondo-pared, .fondo-escritorio, .fx-grano, .plano, .regla,
+    .ia-pulso { display: none; }
+
+    /* Encabezado */
+    .logo { grid-area: logo; position: static; }
+    .logo h1 { font-size: 38px; }
+    .logo .sub { margin-top: 4px; font-size: 11px; letter-spacing: 1.5px; }
+    .mony { grid-area: mony; position: static; align-self: center; font-size: 12px; }
+
+    /* Marcos de monitor: sin posición fija, sin perspectiva */
+    #mon-izq, #mon-centro, #mon-der, #mon-ia {
+        position: relative; left: auto; top: auto;
+        width: auto; height: auto;
+        padding: 8px;
+        transform: none;
+        z-index: auto;
+    }
+    .pantalla { height: auto; }
+
+    /* Panel IA: franja baja */
+    #mon-ia { grid-area: ia; padding: 6px; }
+    .ia { height: 84px; }
+    .ia-retrato { width: 120px; }
+
+    /* Mapa: ocupa todo el ancho y conserva la proporción de la imagen */
+    #mon-centro { grid-area: mapa; }
+    .mapa-head {
+        position: static; height: auto;
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+        padding: 12px 14px 10px;
+    }
+    .mapa-head h2 { font-size: 18px; letter-spacing: 3px; }
+    .mapa-head .mini { font-size: 10px; letter-spacing: 2px; }
+    .progreso { position: static; width: 84px; flex: none; }
+    .mapa {
+        position: relative; left: auto; right: auto; top: auto; bottom: auto;
+        display: block;
+        margin: 0 8px 8px;
+    }
+    .mapa-img { width: 100%; height: auto; }
+    .chip { pointer-events: auto; cursor: pointer; font-size: 11px; padding: 3px 6px; }
+
+    /* Edificios: tira horizontal que se desliza con el dedo */
+    #mon-izq { grid-area: lista; }
+    #mon-izq .pantalla {
+        display: flex; flex-direction: row; align-items: center; gap: 10px;
+        overflow-x: auto; overflow-y: hidden;
+        padding: 8px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+    }
+    .seccion-titulo { display: none; }
+    .lista-edificios, .nucleo { padding: 0; }
+    #lista, #lista-nucleo { display: flex; gap: 8px; }
+    #lista-nucleo { padding-left: 10px; border-left: 1px solid var(--borde-2); }
+    .item, .item.bloqueado {
+        width: auto; min-width: 132px; max-width: 190px; height: 48px; margin: 0;
+        flex: none; scroll-snap-align: center;
+    }
+
+    /* Detalle: imagen, texto y botón ENTRAR en flujo normal */
+    #mon-der { grid-area: detalle; }
+    .vista { margin: 10px 10px 0; height: 170px; }
+    .detalle { padding: 14px 16px 0; }
+    .detalle p { max-width: none; min-height: 0; }
+    .btn-entrar {
+        position: relative; left: auto; bottom: auto;
+        width: calc(100% - 32px); height: 52px;
+        margin: 16px 16px 16px;
+    }
+
+    /* Configuración al final de la página */
+    .config {
+        grid-area: config; position: static; justify-self: end;
+        min-height: 44px; padding: 0 6px; font-size: 13px;
+    }
+    .menu-config { right: 12px; bottom: 58px; }
+}
+
+/* Teléfonos muy angostos */
+@media (max-width: 380px) {
+    .logo h1 { font-size: 32px; }
+    .item, .item.bloqueado { min-width: 118px; }
+}
