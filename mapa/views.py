@@ -65,8 +65,6 @@ def inicio(request):
             "x": visual["x"],
             "y": visual["y"],
             "imagen": _imagen(visual["imagen"]),
-            "villano": visual["villano"],
-            "aliado": visual.get("aliado"),
             "acento": materia["acento"],
             "estado": estado,
             "examen": examen,

@@ -16,7 +16,11 @@
     let indice = 0;
 
     // ---- Escalado del lienzo de 1536x1024 al tamaño de la ventana ----
+    // En pantallas angostas (<= 900px) el CSS cambia a una columna con scroll
+    // y no se escala el lienzo (ver el bloque @media al final de mapa.css).
+    const PANTALLA_ANGOSTA = window.matchMedia("(max-width: 900px)");
     function escalar() {
+        if (PANTALLA_ANGOSTA.matches) return;
         const s = Math.min(window.innerWidth / 1536, window.innerHeight / 1024);
         $("escenario").style.setProperty("--escala", s);
     }
@@ -61,6 +65,9 @@
         const c = document.createElement("div");
         c.className = "chip"; c.dataset.i = i; c.textContent = ed.codigo;
         c.style.left = ed.x + "%"; c.style.top = ed.y + "%";
+        // En escritorio las etiquetas no reciben clics (CSS pointer-events: none);
+        // en el celular sí, para elegir el edificio tocándolo en el mapa.
+        c.addEventListener("click", () => seleccionar(i));
         $("mapa").appendChild(c);
     });
 
@@ -77,6 +84,15 @@
         const estado = esKernel ? (ed.abierto ? "abierto" : "bloqueado") : ed.estado;
 
         document.querySelectorAll(".item").forEach(el => el.classList.toggle("activo", +el.dataset.i === i));
+        // En la tira horizontal del celular, deja visible el edificio elegido.
+        const itemActivo = document.querySelector(".item.activo");
+        if (itemActivo && PANTALLA_ANGOSTA.matches) {
+            const tira = itemActivo.closest(".pantalla");
+            tira.scrollTo({
+                left: itemActivo.offsetLeft - (tira.clientWidth - itemActivo.offsetWidth) / 2,
+                behavior: "smooth",
+            });
+        }
         document.querySelectorAll(".chip").forEach(c => c.classList.toggle("activo", +c.dataset.i === i));
         for (const id of ["pin", "pulso"]) {
             $(id).style.left = ed.x + "%";

@@ -1,0 +1,43 @@
+{% extends "comun/reto_base.html" %}
+{% load static %}
+{% block estilos %}<link rel="stylesheet" href="{% static 'reto_blancos/blancos.css' %}">{% endblock %}
+
+{% block juego %}
+<div id="blancos">
+  <div class="blancos-consigna">
+    <p class="blancos-etiqueta">Consigna</p>
+    <p class="blancos-regla" id="consigna">{{ datos_publicos.consigna }}</p>
+    <p class="blancos-contexto">{{ datos_publicos.contexto }}</p>
+  </div>
+
+  <div class="blancos-marcador" aria-live="polite">
+    <span id="marcador-tanda"></span>
+    <span id="marcador-puntos"></span>
+  </div>
+
+  <div id="area-tiro" class="area-tiro" aria-label="Área de tiro">
+    <div id="efectos" class="efectos" aria-hidden="true"></div>
+    <div id="aviso-tanda" class="aviso-tanda">
+      <p id="aviso-texto"></p>
+      <button type="button" class="boton" id="btn-iniciar-tanda">Iniciar tanda</button>
+    </div>
+  </div>
+
+  <div id="retroalimentacion" class="blancos-retro" role="status" aria-live="polite"></div>
+
+  <div class="acciones-blancos">
+    <button type="button" class="boton peligro" id="btn-salir">Salir / Rendirse</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block exito %}
+<p id="exito-mensaje"></p>
+<p id="exito-resumen"></p>
+<p id="exito-premio"></p>
+<div class="dialogo-acciones">
+  <a class="boton" href="{% firstof volver_url url_materia url_mapa %}">Volver a los retos</a>
+</div>
+{% endblock %}
+
+{% block script_juego %}<script src="{% static 'reto_blancos/juego.js' %}"></script>{% endblock %}
