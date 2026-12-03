@@ -1,0 +1,403 @@
+/* Pantalla de acceso (login). Mismo lenguaje visual que el mapa. */
+/* Concepto: mismo lenguaje del mapa (monitores biselados, rojo sobre negro, mono). Dos monitores: acceso a la izquierda, IA Kernel a la derecha. */
+:root {
+  --rojo: #e3262f;
+  --rojo-claro: #ff3b44;
+  --rojo-osc: #6e0f14;
+  --rojo-glow: rgba(227, 38, 47, 0.55);
+  --texto: #d9d9d9;
+  --texto-2: #9a9a9a;
+  --texto-3: #5f5f5f;
+  --panel: rgba(12, 12, 13, 0.88);
+  --campo: #060607;
+  --borde: #2c2c2f;
+  --borde-2: #3d3d41;
+  --mono: 'Share Tech Mono', 'JetBrains Mono', 'Courier New', monospace;
+  --mono2: 'JetBrains Mono', 'Share Tech Mono', monospace;
+  --titulo: 'Courier Prime', 'Courier New', monospace;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  background: #0a0a0b;
+  color: var(--texto);
+  font-family: var(--mono);
+  position: relative;
+  overflow-x: hidden;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.fx-scan {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.18) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.pagina {
+  position: relative;
+  z-index: 2;
+  max-width: 73.75rem;
+  margin: 0 auto;
+  padding-block: 2.2rem 3rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.logo h1 {
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  letter-spacing: -1px;
+  line-height: 1;
+  color: #e8e8e8;
+  text-shadow:
+    2px 0 0 rgba(227, 38, 47, 0.45),
+    -2px 0 0 rgba(80, 160, 255, 0.18);
+}
+.logo h1 span {
+  color: var(--rojo);
+  text-shadow: 0 0 14px var(--rojo-glow);
+}
+.logo p {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.25em;
+  color: var(--texto-3);
+  text-transform: uppercase;
+}
+
+.estacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: start;
+}
+.monitor {
+  position: relative;
+  padding: 14px;
+  background: linear-gradient(160deg, #1d1d1f, #0d0d0e 40%, #141416);
+  border: 1px solid #2a2a2c;
+  border-radius: 6px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px #000;
+  min-width: 0;
+}
+.monitor::after {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -3px;
+  height: 3px;
+  background: var(--rojo);
+  filter: blur(4px);
+  opacity: 0.7;
+}
+.pantalla {
+  background: var(--panel);
+  border: 1px solid #1a1a1c;
+  padding: clamp(1.2rem, 3vw, 2.2rem);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+}
+.seccion {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  color: var(--texto-3);
+  text-transform: uppercase;
+}
+.pantalla h2 {
+  margin: 0 0 1.6rem;
+  font-family: var(--mono2);
+  font-weight: 400;
+  font-size: 1.05rem;
+  color: var(--texto-2);
+  line-height: 1.5;
+}
+.pantalla h2 b {
+  color: var(--rojo-claro);
+  font-weight: 400;
+}
+
+.error {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  margin: 0 0 1.3rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  color: #ff6b73;
+  background: rgba(227, 38, 47, 0.08);
+  border: 1px solid var(--rojo-osc);
+  border-left: 3px solid var(--rojo);
+}
+.error[hidden] {
+  display: none;
+}
+.campo {
+  display: block;
+  margin-bottom: 1.15rem;
+}
+.campo .etiqueta {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: var(--texto-2);
+  text-transform: uppercase;
+}
+.campo .etiqueta::before {
+  content: '// ';
+  color: var(--rojo);
+}
+.caja {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  background: var(--campo);
+  border: 1px solid var(--borde-2);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.caja svg {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-left: 0.8rem;
+  stroke: var(--texto-3);
+  fill: none;
+  stroke-width: 1.6;
+}
+.caja input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 0.8rem;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: #f0f0f0;
+  font-family: var(--mono2);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  caret-color: var(--rojo-claro);
+}
+.caja:focus-within {
+  border-color: var(--rojo-claro);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.7),
+    0 0 14px var(--rojo-glow);
+}
+.caja:focus-within svg {
+  stroke: var(--rojo-claro);
+}
+.ver {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-right: 0.3rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.caja .ver svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  stroke: var(--texto-3);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ver:hover svg,
+.ver:focus-visible svg {
+  stroke: var(--texto);
+}
+.ver:focus-visible {
+  outline: 1px solid var(--borde-2);
+}
+.ver .cerrado {
+  display: none;
+}
+.ver[aria-pressed='true'] .abierto {
+  display: none;
+}
+.ver[aria-pressed='true'] .cerrado {
+  display: block;
+}
+
+.btn-entrar {
+  position: relative;
+  width: 100%;
+  height: 3.3rem;
+  margin-top: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  letter-spacing: 0.25em;
+  color: #cfcfcf;
+  text-transform: uppercase;
+  background: linear-gradient(#232326, #151517);
+  border: 1px solid #4a4a4e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 6px 18px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-entrar .x {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+}
+.btn-entrar:hover,
+.btn-entrar:focus-visible {
+  color: #fff;
+  border-color: var(--rojo-claro);
+  outline: 0;
+  box-shadow:
+    0 0 18px var(--rojo-glow),
+    inset 0 0 12px rgba(227, 38, 47, 0.25);
+  text-shadow:
+    2px 0 0 rgba(227, 38, 47, 0.6),
+    -2px 0 0 rgba(0, 120, 255, 0.4);
+}
+.alta {
+  margin: 1.4rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--borde);
+  font-size: 0.95rem;
+  color: var(--texto-2);
+}
+.alta a {
+  color: var(--rojo-claro);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rojo-osc);
+}
+.alta a:hover,
+.alta a:focus-visible {
+  border-bottom-color: var(--rojo-claro);
+  outline: 0;
+}
+
+/* monitor de la IA */
+.ia .pantalla {
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+.ia .retrato {
+  position: absolute;
+  inset: 0;
+  background: url('../../mapa/img/ia_kernel.jpg') center 20% / cover no-repeat;
+}
+.ia .corte {
+  position: absolute;
+  inset: 0;
+  background: url('../../mapa/img/ia_kernel.jpg') center 20% / cover no-repeat;
+  clip-path: inset(var(--a) 0 var(--b) 0);
+  animation: sacudir var(--d) steps(1) infinite;
+}
+.c1 {
+  --a: 24%;
+  --b: 66%;
+  --d: 3.4s;
+}
+.c2 {
+  --a: 48%;
+  --b: 42%;
+  --d: 2.6s;
+}
+@keyframes sacudir {
+  0%,
+  82%,
+  100% {
+    transform: translateX(0);
+  }
+  84% {
+    transform: translateX(-5%);
+    filter: hue-rotate(-25deg);
+  }
+  88% {
+    transform: translateX(6%);
+  }
+  92% {
+    transform: translateX(0);
+  }
+}
+.ia .cinta {
+  position: absolute;
+  left: 1rem;
+  top: 0.9rem;
+  z-index: 2;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--rojo);
+}
+.ia .cinta::before {
+  content: '● ';
+  animation: parpadeo 1.6s steps(1) infinite;
+}
+@keyframes parpadeo {
+  50% {
+    opacity: 0.2;
+  }
+}
+@media (max-width: 820px) {
+  .estacion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ia {
+    order: -1;
+  }
+  .ia .pantalla {
+    aspect-ratio: 16 / 9;
+  }
+  .ia .retrato,
+  .ia .corte {
+    background-position: center 22%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ia .corte,
+  .ia .cinta::before {
+    animation: none;
+  }
+  .ia .corte {
+    display: none;
+  }
+}
