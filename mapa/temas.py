@@ -24,6 +24,7 @@ MATERIAS = [
             {"nombre": "Relaciones, operaciones y Venn", "retos": [
                 ("reto_obtener_termino", "conjuntos"),
                 ("reto_laberinto", "relaciones-conjuntos"),
+                ("reto_blancos", "operaciones-conjuntos"),
             ]},
             {"nombre": "Lógica proposicional y tablas de verdad", "retos": [
                 ("reto_algebra_booleana", "proposicional"),

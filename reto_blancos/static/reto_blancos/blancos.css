@@ -1,0 +1,74 @@
+/* Eliminar los blancos correctos (CU14): consigna, área de tiro y blancos.
+   Los colores salen del acento de la materia (--accent, ver
+   comun/context_processors.py) para que el reto combine con su materia. */
+
+.blancos-consigna { margin-bottom: 12px; }
+.blancos-etiqueta {
+  margin: 0 0 4px; font-size: 12px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted);
+}
+.blancos-regla { margin: 0; font-size: 20px; font-weight: 700; color: var(--accent); }
+.blancos-contexto { margin: 6px 0 0; color: var(--fg); }
+
+.blancos-marcador {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px; font-size: 14px; color: var(--muted);
+}
+
+.area-tiro {
+  position: relative; height: clamp(250px, 44vh, 340px); overflow: hidden;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  cursor: crosshair; touch-action: manipulation;
+}
+
+.blanco {
+  position: absolute; top: 0; left: 0; min-width: 80px; min-height: 44px;
+  padding: 8px 12px; white-space: nowrap; cursor: crosshair;
+  color: var(--fg); font: 700 clamp(13px, 3vw, 16px) "Share Tech Mono", monospace;
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface-2));
+  border: 1px solid var(--accent); border-radius: 9px;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.blanco::before { content: "◇ "; color: var(--accent); }
+.blanco:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+
+.efectos { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.rayo, .impacto { position: absolute; color: var(--efecto); pointer-events: none; }
+.rayo {
+  height: 3px; transform-origin: left center;
+  background: linear-gradient(90deg, transparent, currentColor);
+  box-shadow: 0 0 10px currentColor; animation: blancos-rayo .19s ease-out forwards;
+}
+.impacto {
+  width: 36px; height: 36px; border-radius: 50%; border: 2px solid currentColor;
+  background: radial-gradient(circle, currentColor 0%, transparent 54%);
+  animation: blancos-impacto .32s ease-out forwards;
+}
+.efecto-acierto { --efecto: var(--hecho); }
+.efecto-error { --efecto: var(--rojo); }
+.efecto-vacio { --efecto: var(--muted); }
+
+.aviso-tanda {
+  position: absolute; inset: 0; z-index: 3; display: none; gap: 12px;
+  place-content: center; justify-items: center; padding: 20px; text-align: center;
+  background: color-mix(in srgb, var(--bg) 92%, transparent); cursor: default;
+}
+.aviso-tanda.visible { display: grid; }
+.aviso-tanda p { margin: 0; max-width: 44ch; line-height: 1.5; }
+
+.blancos-retro { min-height: 3.2em; padding: 10px 2px 0; line-height: 1.45; }
+.blancos-retro.acierto { color: var(--hecho); }
+.blancos-retro.error { color: var(--rojo); }
+
+.acciones-blancos { margin-top: 10px; display: flex; justify-content: flex-end; }
+
+@keyframes blancos-rayo { to { opacity: 0; } }
+@keyframes blancos-impacto {
+  from { transform: translate(-50%, -50%) scale(.35); }
+  to { transform: translate(-50%, -50%) scale(1.55); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rayo { display: none; }
+  .impacto { animation: none; transform: translate(-50%, -50%); background: transparent; }
+}
