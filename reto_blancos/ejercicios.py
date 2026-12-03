@@ -108,7 +108,7 @@ EJERCICIOS = {
         "tandas": [
             [
                 _b("42", True, "es de tipo int."),
-                _b("\"42\"", False, "es de tipo str porque está entre comillas."),
+                _b('"42"', False, "es de tipo str porque está entre comillas."),
                 _b("4.2", False, "es de tipo float."),
                 _b("-7", True, "es de tipo int aunque sea negativo."),
             ],
@@ -119,14 +119,14 @@ EJERCICIOS = {
                     False,
                     "es de tipo float aunque represente un número entero.",
                 ),
-                _b("\"0\"", False, "es de tipo str porque está entre comillas."),
+                _b('"0"', False, "es de tipo str porque está entre comillas."),
                 _b("100", True, "es de tipo int."),
             ],
             [
                 _b("True", False, "es de tipo bool."),
                 _b("2 + 3", True, "se evalúa a 5, de tipo int."),
                 _b("2.5 * 2", False, "se evalúa a 5.0, de tipo float."),
-                _b("len(\"hola\")", True, "devuelve 4, de tipo int."),
+                _b('len("hola")', True, "devuelve 4, de tipo int."),
             ],
         ],
     },
