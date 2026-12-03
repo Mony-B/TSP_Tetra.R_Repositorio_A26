@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     'reto_parabolica',         # CU-12
     'reto_conceptos',          # CU-13
     'reto_laberinto',          # CU-14
+    'reto_blancos',            # CU-14 (SRS V4: eliminar los blancos correctos)
 ]
 
 MIDDLEWARE = [
