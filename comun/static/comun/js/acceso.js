@@ -1,17 +1,19 @@
-// Pantalla de acceso: mostrar u ocultar la contraseña.
+// Pantallas de acceso y registro: mostrar u ocultar la contraseña.
 (function () {
   'use strict';
 
-  const clave = document.getElementById('clave');
+  const campos = document.querySelectorAll('input[data-clave]');
   const ver = document.getElementById('ver');
 
-  if (!clave || !ver) {
+  if (campos.length === 0 || !ver) {
     return;
   }
 
   ver.addEventListener('click', () => {
-    const oculta = clave.type === 'password';
-    clave.type = oculta ? 'text' : 'password';
+    const oculta = campos[0].type === 'password';
+    campos.forEach((campo) => {
+      campo.type = oculta ? 'text' : 'password';
+    });
     ver.setAttribute('aria-pressed', String(oculta));
     ver.setAttribute(
       'aria-label',
