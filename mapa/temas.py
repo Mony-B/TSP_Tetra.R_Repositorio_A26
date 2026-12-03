@@ -28,6 +28,7 @@ MATERIAS = [
             ]},
             {"nombre": "Lógica proposicional y tablas de verdad", "retos": [
                 ("reto_algebra_booleana", "proposicional"),
+                ("reto_blancos", "elimina-tautologias"),
             ]},
             {"nombre": "Álgebra de proposiciones y demostración", "retos": [
                 ("reto_sopa_letras", "algoritmos"),
@@ -52,9 +53,11 @@ MATERIAS = [
             {"nombre": "Datos y sentencias básicas", "retos": [
                 ("reto_obtener_termino", "conceptos-basicos-1"),
                 ("reto_ordenamiento", "suma-dos-numeros"),
+                ("reto_blancos", "elimina-enteros"),
             ]},
             {"nombre": "Sentencias condicionales", "retos": [
                 ("reto_clasificar", "condicionales-ciclos"),
+                ("reto_blancos", "elimina-condiciones-verdaderas"),
             ]},
             {"nombre": "Ciclos y arreglos", "retos": [
                 ("reto_obtener_termino", "conceptos-basicos-2"),
@@ -74,7 +77,10 @@ MATERIAS = [
         "nombre": "Linux",
         "subtemas": [
             {"nombre": "Exploración del entorno", "retos": [("reto_comandos_linux", "basicos")]},
-            {"nombre": "Rutas y jerarquía", "retos": [("reto_laberinto", "rutas-jerarquia")]},
+            {"nombre": "Rutas y jerarquía", "retos": [
+                ("reto_laberinto", "rutas-jerarquia"),
+                ("reto_blancos", "elimina-rutas-absolutas"),
+            ]},
             {"nombre": "Creación y manipulación de archivos", "retos": [("reto_comandos_linux", "archivos")]},
             {"nombre": "Lectura de bitácoras", "retos": [("reto_conceptos", "lectura-bitacoras")]},
             {"nombre": "Búsqueda avanzada", "retos": [("reto_sopa_letras", "busqueda-avanzada")]},
@@ -89,14 +95,26 @@ MATERIAS = [
         "nombre": "Cálculo",
         "subtemas": [
             {"nombre": "Desigualdades lineales", "retos": [("reto_clasificar", "lineales")]},
-            {"nombre": "Desigualdades cuadráticas", "retos": [("reto_laberinto", "desigualdades-cuadraticas")]},
+            {"nombre": "Desigualdades cuadráticas", "retos": [
+                ("reto_laberinto", "desigualdades-cuadraticas"),
+                ("reto_blancos", "elimina-soluciones-cuadraticas"),
+            ]},
             {"nombre": "Desigualdades racionales", "retos": [("reto_conceptos", "desigualdades-racionales")]},
             {"nombre": "Desigualdades compuestas", "retos": [("reto_ordenamiento", "desigualdades-compuestas")]},
             {"nombre": "Ecuaciones cuadráticas y tiro parabólico", "retos": [("reto_parabolica", "cuadraticas")]},
             {"nombre": "Funciones: evaluación y gráficas", "retos": [("reto_clasificar", "evaluacion-funciones")]},
-            {"nombre": "Funciones: vocabulario y transformaciones", "retos": [("reto_conceptos", "funciones-vocabulario")]},
-            {"nombre": "Exponenciales, logaritmos y límites", "retos": [("reto_sopa_letras", "exponenciales-limites")]},
-            {"nombre": "Derivación: regla de la cadena", "retos": [("reto_ordenamiento", "regla-cadena")]},
+            {"nombre": "Funciones: vocabulario y transformaciones", "retos": [
+                ("reto_conceptos", "funciones-vocabulario"),
+                ("reto_blancos", "elimina-funciones-pares"),
+            ]},
+            {"nombre": "Exponenciales, logaritmos y límites", "retos": [
+                ("reto_sopa_letras", "exponenciales-limites"),
+                ("reto_blancos", "elimina-leyes-logaritmos"),
+            ]},
+            {"nombre": "Derivación: regla de la cadena", "retos": [
+                ("reto_ordenamiento", "regla-cadena"),
+                ("reto_blancos", "elimina-derivadas-cadena"),
+            ]},
         ],
     },
     {
@@ -114,6 +132,7 @@ MATERIAS = [
             ]},
             {"nombre": "Naturaleza de las raíces", "retos": [
                 ("reto_conceptos", "naturaleza-raices"),
+                ("reto_blancos", "elimina-posibles-raices-racionales"),
             ]},
             {"nombre": "Análisis y acotación de raíces", "retos": [
                 ("reto_laberinto", "descartes-acotacion"),
