@@ -23,7 +23,9 @@
         <div class="sub">UAZ // CAMPUS<br>v1.0.0</div>
     </header>
 
-    <div class="mony">{{ user.username|upper }}</div>
+    <a class="mony" href="{% url 'progreso:perfil' %}">
+        {{ user.username|upper }}
+    </a>
 
     <!-- Monitor IA -->
     <div class="monitor" id="mon-ia">

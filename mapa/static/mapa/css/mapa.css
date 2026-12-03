@@ -534,8 +534,15 @@ html, body {
 }
 
 /* ---- Usuario + bitcoins (arriba) ---- */
-a.mony { text-decoration: none; }
-a.mony:hover, a.mony:hover .valor { color: #fff; }
+.mony {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.mony:hover {
+    color: #ff3333;
+}
 
 /* ---- Kernel abierto ---- */
 .item.bloqueado.abierto { cursor: pointer; }
