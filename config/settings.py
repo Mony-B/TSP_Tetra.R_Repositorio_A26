@@ -27,7 +27,7 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-pq&8h3)jm9m#s0mq85$u@
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.up.railway.app']
-# Dominio propio (opcional): variable DOMINIO en Railway, ej. re-code.com
+# Dominio propio (opcional): variable DOMINIO en Railway
 if os.environ.get('DOMINIO'):
     ALLOWED_HOSTS.append(os.environ['DOMINIO'])
 
@@ -64,7 +64,8 @@ INSTALLED_APPS = [
     'reto_parabolica',         # CU-12
     'reto_conceptos',          # CU-13
     'reto_laberinto',          # CU-14
-    'reto_blancos',            # CU-14 (SRS V4: eliminar los blancos correctos)
+    'batalla_final',
+    'reto_blancos',           # CU-14 (SRS V4: eliminar los blancos correctos)
 ]
 
 MIDDLEWARE = [

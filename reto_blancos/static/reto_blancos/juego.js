@@ -16,7 +16,7 @@
   const dialogoExito = document.getElementById('dialogo-exito');
   const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const VELOCIDAD_BASE = 0.10; // vueltas del área de tiro por segundo
+  const VELOCIDAD_BASE = 0.1; // vueltas del área de tiro por segundo
   const ESCALA_SIN_MOVIMIENTO = 0.35;
 
   let tanda = 0;
@@ -127,7 +127,8 @@
         const recorrido = b.direccion > 0 ? b.avance : 1 - b.avance;
         const ancho = Math.max(0, area.clientWidth - b.el.offsetWidth - 8);
         const y = area.clientHeight * (0.14 + b.carril * 0.2) - b.el.offsetHeight / 2;
-        b.el.style.transform = 'translate(' + (4 + recorrido * ancho) + 'px,' + y + 'px)';
+        b.el.style.transform =
+          'translate(' + (4 + recorrido * ancho) + 'px,' + y + 'px)';
       });
     }
     marco = requestAnimationFrame(mover);
@@ -154,7 +155,10 @@
     blanco.enVuelo = true;
     let r;
     try {
-      r = await ReCode.postJSON(ReCode.reto.revisarUrl, { tanda: tanda, blanco: blanco.id });
+      r = await ReCode.postJSON(ReCode.reto.revisarUrl, {
+        tanda: tanda,
+        blanco: blanco.id,
+      });
     } catch (error) {
       blanco.enVuelo = false;
       mostrarRetro(error.message, 'error');
@@ -175,7 +179,7 @@
       blanco.avance = 0;
       mostrarRetro(
         'Error · ' + r.valor + ' ' + r.explicacion + ' El blanco vuelve a aparecer.',
-        'error'
+        'error',
       );
     }
 
@@ -194,7 +198,7 @@
     mostrarAviso(
       'Tanda terminada. La siguiente usa la misma consigna.',
       'Iniciar siguiente tanda',
-      iniciarTanda
+      iniciarTanda,
     );
   }
 
@@ -215,7 +219,9 @@
   // --- Disparo al vacío y arranque -------------------------------------------------
 
   area.addEventListener('click', (evento) => {
-    if (activo && evento.target === area) dispararEfecto(evento.clientX, evento.clientY, 'vacio');
+    if (activo && evento.target === area) {
+      dispararEfecto(evento.clientX, evento.clientY, 'vacio');
+    }
   });
 
   // Salir / Rendirse: confirmación y redirección a la selección de retos (R107).
@@ -228,6 +234,6 @@
   mostrarAviso(
     'Dispara (clic o toque) a los blancos que cumplen la consigna. Los demás no la cumplen.',
     'Iniciar tanda',
-    iniciarTanda
+    iniciarTanda,
   );
 })(window.ReCode);

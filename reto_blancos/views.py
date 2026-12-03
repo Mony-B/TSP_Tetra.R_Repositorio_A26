@@ -58,18 +58,22 @@ def jugar(request, ejercicio_id):
     clave = f"{APP}:{ejercicio_id}"
     _reiniciar_estado(request, clave)
     materia = materia_de_reto(APP, ejercicio_id)
-    return render(request, f"{APP}/reto.html", {
-        "nombre_reto": "Eliminar los blancos correctos",
-        "ejercicio": ejercicio,
-        "datos_publicos": datos_publicos(ejercicio),
-        "revisar_url": reverse(f"{APP}:disparar", args=[ejercicio_id]),
-        "volver_url": (
-            reverse("mapa:materia", args=[materia["slug"]])
-            if materia
-            else reverse("mapa:inicio")
-        ),
-        "ya_resuelto": servicios.reto_resuelto(request.user, clave),
-    })
+    return render(
+        request,
+        f"{APP}/reto.html",
+        {
+            "nombre_reto": "Eliminar los blancos correctos",
+            "ejercicio": ejercicio,
+            "datos_publicos": datos_publicos(ejercicio),
+            "revisar_url": reverse(f"{APP}:disparar", args=[ejercicio_id]),
+            "volver_url": (
+                reverse("mapa:materia", args=[materia["slug"]])
+                if materia
+                else reverse("mapa:inicio")
+            ),
+            "ya_resuelto": servicios.reto_resuelto(request.user, clave),
+        },
+    )
 
 
 @login_required

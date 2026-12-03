@@ -534,8 +534,15 @@ html, body {
 }
 
 /* ---- Usuario + bitcoins (arriba) ---- */
-a.mony { text-decoration: none; }
-a.mony:hover, a.mony:hover .valor { color: #fff; }
+.mony {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.mony:hover {
+    color: #ff3333;
+}
 
 /* ---- Kernel abierto ---- */
 .item.bloqueado.abierto { cursor: pointer; }
@@ -684,10 +691,18 @@ a.mony:hover, a.mony:hover .valor { color: #fff; }
         min-height: 44px; padding: 0 6px; font-size: 13px;
     }
     .menu-config { right: 12px; bottom: 58px; }
+    
 }
 
 /* Teléfonos muy angostos */
 @media (max-width: 380px) {
     .logo h1 { font-size: 32px; }
     .item, .item.bloqueado { min-width: 118px; }
+}
+
+/* Adaptación a monitores panorámicos */
+@media (min-width: 901px) and (min-aspect-ratio: 8/5) {
+    #escenario {
+        height: 864px;
+    }
 }
