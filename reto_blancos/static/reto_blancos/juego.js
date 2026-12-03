@@ -16,7 +16,7 @@
   const dialogoExito = document.getElementById('dialogo-exito');
   const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const VELOCIDAD_BASE = 0.16; // vueltas del área de tiro por segundo
+  const VELOCIDAD_BASE = 0.10; // vueltas del área de tiro por segundo
   const ESCALA_SIN_MOVIMIENTO = 0.35;
 
   let tanda = 0;
