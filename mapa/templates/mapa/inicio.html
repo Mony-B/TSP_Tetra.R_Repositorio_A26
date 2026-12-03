@@ -131,6 +131,7 @@
     </button>
 
     <div class="menu-config" id="menu-config" hidden>
+        <a href="{% url 'progreso:perfil' %}">Mi perfil</a>
         <a href="{% url 'red_corrupta:catalogo' %}">Red corrupta</a>
         <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}

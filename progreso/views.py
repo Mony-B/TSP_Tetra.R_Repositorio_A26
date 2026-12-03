@@ -23,21 +23,40 @@ def registro(request):
 
 @login_required
 def perfil(request):
-    """Mi Perfil: nombre, avance y bitcoins actuales."""
+    """Mi Perfil: nombre, bitcoins actuales y progreso de retos y exámenes por materia."""
+    # Se importan aquí porque batalla.reglas y mapa.temas también importan
+    # progreso; arriba del archivo causarían un import circular.
+    from batalla.reglas import tiene_examen
     from mapa.temas import MATERIAS, retos_de_materia
 
     datos = servicios.resumen(request.user)
     resueltos = set(datos["retos_resueltos"])
+    aprobados = set(datos["examenes_aprobados"])
     materias = []
     for materia in MATERIAS:
         retos = retos_de_materia(materia)
+        con_examen = tiene_examen(materia["slug"])
         materias.append({
             "nombre": materia["nombre"],
-            "resueltos": sum(1 for r in retos if r["clave"] in resueltos),
+            "resueltos": sum(1 for reto in retos if reto["clave"] in resueltos),
             "total": len(retos),
-            "examen_aprobado": materia["slug"] in datos["examenes_aprobados"],
+            "tiene_examen": con_examen,
+            "examen_aprobado": con_examen and materia["slug"] in aprobados,
         })
-    return render(request, "progreso/perfil.html", {"datos": datos, "materias": materias})
+
+    # Totales para el resumen; se cuentan por materia para no incluir retos
+    # o exámenes que ya no estén en mapa.temas.
+    totales = {
+        "retos_resueltos": sum(materia["resueltos"] for materia in materias),
+        "retos_total": sum(materia["total"] for materia in materias),
+        "examenes_aprobados": sum(1 for materia in materias if materia["examen_aprobado"]),
+        "examenes_total": sum(1 for materia in materias if materia["tiene_examen"]),
+    }
+    return render(request, "progreso/perfil.html", {
+        "datos": datos,
+        "materias": materias,
+        "totales": totales,
+    })
 
 
 @login_required
