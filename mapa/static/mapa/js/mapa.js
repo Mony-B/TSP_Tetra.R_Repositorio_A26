@@ -20,10 +20,17 @@
     // y no se escala el lienzo (ver el bloque @media al final de mapa.css).
     const PANTALLA_ANGOSTA = window.matchMedia("(max-width: 900px)");
     function escalar() {
-        if (PANTALLA_ANGOSTA.matches) return;
-        const s = Math.min(window.innerWidth / 1536, window.innerHeight / 1024);
-        $("escenario").style.setProperty("--escala", s);
-    }
+    if (PANTALLA_ANGOSTA.matches) return;
+
+    const escenario = $("escenario");
+
+    const s = Math.min(
+        window.innerWidth / escenario.offsetWidth,
+        window.innerHeight / escenario.offsetHeight
+    );
+
+    escenario.style.setProperty("--escala", s);
+}
     window.addEventListener("resize", escalar);
     escalar();
 
