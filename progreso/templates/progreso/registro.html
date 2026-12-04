@@ -1,20 +1,90 @@
-{% extends "comun/base.html" %}
-{% block titulo %}Registro - Re:Code{% endblock %}
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - Re:Code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=JetBrains+Mono:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'comun/css/acceso.css' %}">
+</head>
+{# Esta pantalla no extiende comun/base.html: comparte el diseño del login. #}
+<body>
+  <div class="pagina">
+    <header class="logo">
+      <h1>Re:<span>Code</span></h1>
+      <p>UAZ // Campus · v1.0.0</p>
+    </header>
 
-{% block contenido %}
-<h1>Nuevo alumno</h1>
-<h2>Elige tu usuario y contraseña.</h2>
+    <main class="estacion">
+      <section class="monitor" aria-label="Registro">
+        <div class="pantalla">
+          <p class="seccion">// Alta de alumno</p>
+          <h2>Nuevo alumno. <b>Elige tu usuario y contraseña.</b></h2>
 
-<form method="post" class="formulario">
-    {% csrf_token %}
-    {% for campo in form %}
-    <label>{{ campo.label }}
-        {{ campo }}
-        {{ campo.errors }}
-    </label>
-    {% endfor %}
-    <button type="submit">Crear cuenta</button>
-</form>
+          <form method="post" autocomplete="off">
+            {% csrf_token %}
 
-<p>¿Ya tienes cuenta? <a href="{% url 'login' %}">Entra</a></p>
-{% endblock %}
+            <label class="campo{% if form.username.errors %} con-error{% endif %}" for="{{ form.username.id_for_label }}">
+              <span class="etiqueta">Usuario</span>
+              <span class="caja">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                <input id="{{ form.username.id_for_label }}" name="{{ form.username.html_name }}" type="text" value="{{ form.username.value|default_if_none:'' }}" placeholder="tu_usuario" autocomplete="username" autofocus required>
+              </span>
+              {% if form.username.errors %}
+              <ul class="error-campo" role="alert">{% for error in form.username.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+              {% else %}
+              <span class="ayuda">{{ form.username.help_text }}</span>
+              {% endif %}
+            </label>
+
+            <label class="campo{% if form.password1.errors %} con-error{% endif %}" for="{{ form.password1.id_for_label }}">
+              <span class="etiqueta">Contraseña</span>
+              <span class="caja">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                <input id="{{ form.password1.id_for_label }}" name="{{ form.password1.html_name }}" type="password" data-clave placeholder="••••••••" autocomplete="new-password" required>
+                <button class="ver" type="button" id="ver" aria-pressed="false" aria-label="Mostrar contraseña">
+                  <svg class="abierto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="cerrado" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 7.6C3.9 9.3 2 12 2 12s3.6 6 10 6c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                </button>
+              </span>
+              {% if form.password1.errors %}
+              <ul class="error-campo" role="alert">{% for error in form.password1.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+              {% else %}
+              <span class="ayuda">{{ form.password1.help_text }}</span>
+              {% endif %}
+            </label>
+
+            <label class="campo{% if form.password2.errors %} con-error{% endif %}" for="{{ form.password2.id_for_label }}">
+              <span class="etiqueta">Repetir contraseña</span>
+              <span class="caja">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                <input id="{{ form.password2.id_for_label }}" name="{{ form.password2.html_name }}" type="password" data-clave placeholder="••••••••" autocomplete="new-password" required>
+              </span>
+              {% if form.password2.errors %}
+              <ul class="error-campo" role="alert">{% for error in form.password2.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+              {% endif %}
+            </label>
+
+            <button class="btn-entrar" type="submit">Crear cuenta<span class="x">›</span></button>
+          </form>
+
+          <p class="alta">¿Ya tienes cuenta? <a href="{% url 'login' %}">Entra</a></p>
+        </div>
+      </section>
+
+      <aside class="monitor ia" aria-hidden="true">
+        <div class="pantalla">
+          <div class="retrato"></div>
+          <div class="corte c1"></div>
+          <div class="corte c2"></div>
+          <span class="cinta">SEÑAL ACTIVA</span>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <div class="fx-scan"></div>
+  <script src="{% static 'comun/js/acceso.js' %}"></script>
+</body>
+</html>
