@@ -72,7 +72,7 @@ const reparto = {
     sodel: ['Sodel', '#9ee4d5'],
     carlos: ['Carlos', '#9ee4d5'],
     aldonso: ['Aldonso', '#9ee4d5'],
-    zepeda: ['Cepeda', '#9ee4d5']
+    zepeda: ['Zepeda', '#9ee4d5']
 };
 const disponibles = new Set(NOVELA.disponibles);
 const personajes = {};
