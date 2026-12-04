@@ -13,7 +13,6 @@ from progreso import servicios
 
 from . import ejercicios
 
-APP = "batalla_final"
 RETO_CLAVE = "batalla_final:kernel"  # "Re:Code completado" (sin bitcoins)
 SESION = "batalla_final"
 
