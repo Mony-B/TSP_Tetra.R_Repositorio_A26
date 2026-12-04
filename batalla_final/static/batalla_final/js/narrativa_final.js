@@ -91,6 +91,52 @@
   const fondo = q('.nf-fondo'), retrato = q('.nf-retrato img'), cine = q('.nf-cinematica');
   const aviso = q('.nf-aviso'), boton = q('#nf-siguiente'), texto = q('#nf-texto'), accesible = q('#nf-accesible');
   const menu = q('#nf-menu');
+  // R77b: omision de la introduccion con confirmacion previa.
+  const omitir = document.createElement('button');
+    omitir.type = 'button';
+    omitir.id = 'nf-omitir';
+    omitir.textContent = 'Omitir introducción';
+    omitir.hidden = true;
+
+    q('.nf-controles').prepend(omitir);
+
+const confirmarOmision = document.createElement('dialog');
+confirmarOmision.id = 'nf-confirmar-omision';
+confirmarOmision.setAttribute('aria-labelledby', 'nf-omision-titulo');
+
+confirmarOmision.innerHTML = `
+  <h2 id="nf-omision-titulo">¿Omitir introducción?</h2>
+  <p>Pasarás directamente a las instrucciones de la batalla final.</p>
+  <div class="nf-omision-acciones">
+    <button type="button" id="nf-cancelar-omision">Cancelar</button>
+    <button type="button" id="nf-aceptar-omision">Omitir</button>
+  </div>
+`;
+
+dialog.append(confirmarOmision);
+
+omitir.addEventListener('click', () => {
+  if (modo === 'antes' && dialog.open) {
+    confirmarOmision.showModal();
+  }
+});
+
+q('#nf-cancelar-omision').addEventListener('click', () => {
+  confirmarOmision.close();
+});
+
+q('#nf-aceptar-omision').addEventListener('click', () => {
+  confirmarOmision.close();
+  cerrar();
+});
+
+confirmarOmision.addEventListener('cancel', e => {
+  e.stopPropagation();
+  e.preventDefault();
+  confirmarOmision.close();
+});
+
+
   const menuLink = cierre.querySelector('a[href]') || intro.querySelector('a[href]');
   if (menuLink) menu.href = menuLink.href; else menu.hidden = true;
   const music = new Audio(); music.loop = true; music.preload = 'none'; music.volume = 0.28;
@@ -174,6 +220,7 @@
     q('#nf-accesible').textContent=cine.querySelector('h2').textContent;
   }
   let decisionEpilogoVista = false;
+  // R77b y R82b: introduccion narrativa y epilogo.
   function abrir(tipo) {
     decisionEpilogoVista=false;
     modo=tipo; filas=tipo==='antes'?antes:despues; indice=-1; iniciado=false; limpiarAudio();
@@ -185,7 +232,9 @@
     texto.textContent=tipo==='antes'?'El núcleo te espera.':'La batalla terminó. Aún queda una última conversación.'; accesible.textContent=texto.textContent;
     q('.nf-progreso i').style.width='0%'; boton.textContent=tipo==='antes'?'Comenzar historia':'Ver epílogo';
     music.src=url('../audio/narrativa/'+(tipo==='antes'?'tension':'cierre')+'.mp3'); music.volume=.28;
+    omitir.hidden = tipo !== 'antes';
     dialog.showModal(); boton.focus();
+
   }
   function cerrar() {
     clearInterval(timer); clearTimeout(avisoTimer); clearTimeout(efectoTimer); limpiarAudio(); dialog.close();
@@ -204,12 +253,13 @@
   });
   dialog.addEventListener('cancel',e=>e.preventDefault());
   // El nombre ya viene de Django; no se sustituye ni se consulta otra API.
+  // R82b: reconocimiento del alumno y creditos del juego.
   function decorarCierre() {
     cierre.classList.add('nf-reconocimiento');
     const h = cierre.querySelector('h1');
     if (h) { const name = h.textContent.trim().replace(/^Gracias por jugar,\s*/i,''); h.textContent='¡Felicidades, '+name+'!'; }
     const extra=document.createElement('div'); extra.className='nf-creditos';
-    extra.innerHTML=`<div class="nf-sello" aria-hidden="true">✓</div><p class="nf-recon-titulo">RECONOCIMIENTO</p><p>Por demostrar tus conocimientos, perseverancia y compromiso con el uso responsable de la tecnología.</p><ul><li>Cinco exámenes aprobados</li><li>Kernel derrotado</li><li>Campus restaurado</li></ul><p class="nf-frase">La inteligencia artificial puede aprender de nosotros. Lo que decidamos enseñarle es nuestra responsabilidad.</p><hr><p>Creado y desarrollado por</p><h2>Tetra.R</h2><p>Mony · Rubí · Rafa · Rey</p><p class="nf-credit-label">Agradecimientos especiales</p><p>Vanessa · Sodel · Carlos · Aldonso · Zepeda</p><p>Ingeniería de Software · Universidad Autónoma de Zacatecas · 2026</p><p class="nf-audio-credit">Música: Dark Suspense Thriller — alex-morgan · The Grey Cube — NadiaCripps · Who Am I e Its Dark — Keyframe_Audio · Fatale — AmarantaMusic (Pixabay)</p><p class="nf-despedida">Nos vemos en el siguiente semestre. ♡</p>`;
+    extra.innerHTML=`<div class="nf-sello" aria-hidden="true">✓</div><p class="nf-recon-titulo">RECONOCIMIENTO</p><p>Por demostrar tus conocimientos, perseverancia y compromiso con el uso responsable de la tecnología.</p><ul><li>Cinco exámenes aprobados</li><li>Kernel derrotado</li><li>Campus restaurado</li></ul><p class="nf-frase">La inteligencia artificial puede aprender de nosotros. Lo que decidamos enseñarle es nuestra responsabilidad.</p><hr><p>Creado y desarrollado por</p><h2>Tetra.R</h2><p>Mony · Rubí · Rafa · Rey</p><p class="nf-credit-label">Agradecimientos especiales</p><p>Mtra. María · Mtra. Vanessa · Profe Sodel · Profe Carlitos · Profe Aldonso · Profe Zepeda</p><p>Ingeniería de Software · Universidad Autónoma de Zacatecas · 2026</p><p class="nf-audio-credit">Música: Dark Suspense Thriller — alex-morgan · The Grey Cube — NadiaCripps · Who Am I e Its Dark — Keyframe_Audio · Fatale — AmarantaMusic (Pixabay)</p><p class="nf-despedida">Nos vemos en el siguiente semestre. ♡</p>`;
     const acciones=cierre.querySelector('.dialogo-acciones'); if(acciones) cierre.insertBefore(extra,acciones); else cierre.append(extra);
   }
   // juego.js controla las pantallas y decide cuándo hay victoria. No sustituimos sus listeners.

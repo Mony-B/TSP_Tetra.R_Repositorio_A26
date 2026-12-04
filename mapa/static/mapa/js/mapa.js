@@ -88,7 +88,7 @@
         indice = i;
         const esKernel = i === I_KERNEL;
         const ed = esKernel ? KERNEL : EDIFICIOS[i];
-        const estado = esKernel ? (ed.abierto ? "abierto" : "bloqueado") : ed.estado;
+        const estado = esKernel ? (ed.completado ? "restaurado" : (ed.abierto ? "abierto" : "bloqueado")) : ed.estado;
 
         document.querySelectorAll(".item").forEach(el => el.classList.toggle("activo", +el.dataset.i === i));
         // En la tira horizontal del celular, deja visible el edificio elegido.
@@ -128,7 +128,7 @@
         $("det-estado").textContent = TEXTO_ESTADO[estado];
         $("det-estado-bloque").dataset.estado = estado;
         $("det-examen").textContent = esKernel
-            ? (ed.abierto ? "Batalla final disponible" : "Requiere aprobar todos los exámenes")
+            ? (ed.completado ? "Kernel derrotado" : ed.abierto ? "Batalla final disponible" : "Requiere aprobar todos los exámenes")
             : `${ed.examen} · ${ed.retos}`;
 
         $("det-villano").textContent = esKernel

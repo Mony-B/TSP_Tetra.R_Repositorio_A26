@@ -706,3 +706,94 @@ html, body {
         height: 864px;
     }
 }
+
+/* Campus restaurado tras derrotar al Kernel */
+.campus-restaurado {
+    --rojo: #e9edf2;
+    --rojo-claro: #f5f8ff;
+    --rojo-osc: #68747f;
+    --rojo-glow: rgba(225,235,255,.28);
+}
+
+.campus-restaurado #escenario {
+    --acento-edificio: #e9edf2 !important;
+    background: radial-gradient(ellipse at top, #27303a, #090d12 75%);
+}
+
+.campus-restaurado .mapa-img {
+    filter: grayscale(1) brightness(1.35) contrast(1.06);
+}
+
+.campus-restaurado .mapa-img::after {
+    background: radial-gradient(ellipse, transparent 65%, rgba(0,0,0,.5));
+}
+
+.campus-restaurado .vista {
+    filter: grayscale(1) brightness(1.15);
+    animation: none;
+}
+
+.campus-restaurado .item.activo,
+.campus-restaurado .item.bloqueado.activo {
+    background: linear-gradient(90deg, #49535e, #222932);
+    border-color: #e9edf2;
+    box-shadow: 0 0 12px rgba(225,235,255,.25);
+}
+
+.campus-restaurado .logo h1 {
+    text-shadow: none;
+    animation: none;
+}
+
+.campus-restaurado .villano,
+.campus-restaurado .aliado {
+    display: none;
+}
+
+.campus-restaurado .ia {
+    border-color: #77818b;
+}
+
+.campus-restaurado .pin svg > path:first-child {
+    fill: #252c35;
+}
+
+.campus-restaurado .mapa-rejilla {
+    opacity: .2;
+}
+
+.campus-estado {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 14px;
+    gap: 6px;
+    color: #e5edf5;
+    position: relative;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.campus-estado strong {
+    font-size: 14px;
+}
+
+.campus-estado small {
+    color: #aebac7;
+}
+
+.campus-check {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    font-size: 25px;
+}
+
+@media (max-width: 900px) {
+    .campus-estado {
+        padding: 8px;
+        gap: 2px;
+        font-size: 10px;
+    }
+}

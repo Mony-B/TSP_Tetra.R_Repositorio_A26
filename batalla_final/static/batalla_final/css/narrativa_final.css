@@ -70,3 +70,44 @@
 #nf-dialogo[data-fase="foto"] .nf-particulas { z-index:3; opacity:.17; }
 #pantalla-cierre.nf-reconocimiento .nf-creditos { animation:nf-aparece .6s ease-out both; }
 @media(prefers-reduced-motion:reduce){#pantalla-cierre.nf-reconocimiento .nf-creditos{animation:none!important}}
+
+
+    #nf-confirmar-omision {
+    width: min(420px, 90vw);
+    padding: 28px;
+    margin: auto;
+    background: #0d1420;
+    color: #edf5ff;
+    border: 1px solid var(--nf-acento);
+    border-radius: 8px;
+    font-family: inherit;
+    box-shadow: 0 0 35px #ff526833;
+}
+
+#nf-confirmar-omision::backdrop {
+    background: rgba(3, 6, 13, .78);
+    backdrop-filter: blur(4px);
+}
+
+#nf-confirmar-omision h2 {
+    color: var(--nf-acento);
+    font-size: 1.2rem;
+    margin: 0 0 16px;
+}
+
+#nf-confirmar-omision p {
+    line-height: 1.6;
+    color: #b9c8da;
+}
+
+.nf-omision-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+#nf-dialogo #nf-aceptar-omision {
+    background: #9f2943;
+}

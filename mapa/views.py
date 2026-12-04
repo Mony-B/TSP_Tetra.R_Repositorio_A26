@@ -30,6 +30,7 @@ def inicio(request):
     if 'prologo' not in vistas:
         return redirect('novela:ver', slug='prologo')
     resueltos = servicios.retos_resueltos(alumno)
+    campus_restaurado = "batalla_final:kernel" in resueltos
     # Se arma con examen_aprobado(), que ya existe en progreso/servicios.py
     aprobados = {m["slug"] for m in MATERIAS if servicios.examen_aprobado(alumno, m["slug"])}
 
@@ -82,9 +83,29 @@ def inicio(request):
         "abierto": abierto,
         "url": reverse("batalla_final:jugar") if abierto else None,
     }
+    kernel["completado"] = campus_restaurado
+
+    if campus_restaurado:
+        kernel["desc"] = "El Kernel ha sido derrotado. El control del campus ha regresado a sus usuarios."
+        kernel["imagen"] = _imagen("dia/kernel.webp")
+        kernel["x"], kernel["y"] = 54, 31
+        imagen_diurna = {
+            "introprog": ("edificio_e1", 31, 21),
+            "algebra": ("edificio_e2", 21, 38),
+            "linux": ("edificio_e3", 81, 29),
+            "logica": ("edificio_e4", 26, 62),
+            "calculo": ("edificio_e5", 85, 62),
+        }
+        for edificio in edificios:
+            nombre, x, y = imagen_diurna[edificio["slug"]]
+            edificio["imagen"] = _imagen(f"dia/{nombre}.webp")
+            edificio["x"], edificio["y"] = x, y
+            edificio["desc"] = "Edificio restaurado. Sistemas operativos y acceso seguro."
+
     restaurados = sum(1 for e in edificios if e["estado"] == "restaurado")
 
     return render(request, "mapa/inicio.html", {
+        "campus_restaurado": campus_restaurado,
         "edificios": edificios,
         "kernel": kernel,
         "restaurados": restaurados,

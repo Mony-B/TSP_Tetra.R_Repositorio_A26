@@ -1,0 +1,60 @@
+/* Variante diurna: solo después de la victoria registrada. */
+body.campus-restaurado {
+    --rojo: #2268a5; --rojo-claro: #2675b8; --rojo-osc: #547d9d;
+    --rojo-glow: rgba(38,117,184,.22); --verde: #18764b;
+    --texto: #24394b; --texto-2: #486174; --texto-3: #596e7e;
+    --panel: #f5f9fc; --panel-2: #e8f0f7;
+    --borde: #b9cbd9; --borde-2: #a5b9c9;
+    background: #d8e8f4; color: var(--texto);
+}
+body.campus-restaurado #escenario {
+    --acento-edificio: #2675b8 !important;
+    background: linear-gradient(155deg,#f7fbff 0%,#dbeaf6 55%,#afc9df 100%);
+}
+.campus-restaurado .fondo-pared { opacity: .2; }
+.campus-restaurado .fondo-escritorio {
+    background-image: url('../img/dia/escritorio.webp');
+    filter: none;
+}
+.campus-restaurado .fx-scan, .campus-restaurado .fx-vineta,
+.campus-restaurado .fx-grano { display: none; }
+.campus-restaurado .monitor {
+    background: linear-gradient(160deg,#fff,#d7e3ed);
+    border-color: #a5b9c9;
+    box-shadow: 0 12px 30px rgba(42,74,100,.19),inset 0 1px 0 #fff;
+}
+.campus-restaurado .pantalla { background: var(--panel); border-color: #c1d0dc; }
+.campus-restaurado .logo h1 { color: #1d3549; text-shadow: none; animation: none; }
+.campus-restaurado .logo h1 span { color: #2268a5; text-shadow: none; }
+.campus-restaurado .ia { background: #eef7ff; border-color: #aac5d8; }
+.campus-restaurado .campus-estado { color: #234d69; }
+.campus-restaurado .campus-estado small { color: #486174; }
+.campus-restaurado .campus-check { color: #18764b; }
+.campus-restaurado .item { background: var(--panel-2); color: var(--texto); border-color: var(--borde); }
+.campus-restaurado .item:hover { background: #d6e6f4; }
+.campus-restaurado .item.activo, .campus-restaurado .item.bloqueado.activo {
+    background: linear-gradient(90deg,#21649b,#397fb4); border-color:#21649b;
+    box-shadow: 0 3px 9px #2268a533;
+}
+.campus-restaurado .item.bloqueado.activo .nombre { color: #fff; }
+.campus-restaurado .mapa-head h2, .campus-restaurado .progreso .num { color: #24394b; }
+.campus-restaurado .barra { background: #cbdbe6; }
+.campus-restaurado .barra i { background: #18764b; box-shadow: none; }
+.campus-restaurado .mapa { background: #e6eff5; border-color: #aec3d3; }
+.campus-restaurado .mapa-img { background-image: url('../img/dia/mapa_campus.webp'); filter: none; }
+.campus-restaurado .mapa-img::after { background: none; }
+.campus-restaurado .mapa-rejilla { display: none; }
+.campus-restaurado .chip { color: #25455d; background: #f5faffeb; border-color: #8eabbe; }
+.campus-restaurado .chip.activo { color: #fff; background: #2268a5; border-color: #d5ebff; }
+.campus-restaurado .pin svg > path:first-child { fill: #f2f8ff; }
+.campus-restaurado .vista { filter: none; animation: none; box-shadow: none; border-color:#b5c8d8; }
+.campus-restaurado .detalle h3 { color: #213a4e; }
+.campus-restaurado .detalle p { color: #3f586a; }
+.campus-restaurado .btn-entrar { background: #e4eef7; color: #234d69; border-color:#8eacc4; box-shadow:none; }
+.campus-restaurado .btn-entrar .x { border-color:#527e9e; }
+.campus-restaurado .btn-entrar:hover { color: #fff; background:#2268a5; text-shadow:none; }
+.campus-restaurado .config { color:#304f67; background:#f5f9fce8; border-radius:4px; padding:6px 10px; }
+.campus-restaurado .config .tri { border-color:#527e9e; }
+.campus-restaurado .menu-config { background:#f5f9fc; box-shadow:0 8px 20px #29496033; }
+.campus-restaurado .menu-config a:hover, .campus-restaurado .menu-config button:hover { background:#dbeaf5; color:#234d69; }
+.campus-restaurado .mony:hover { color:#2268a5; }

@@ -8,9 +8,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'mapa/css/mapa.css' %}">
+    <link rel="stylesheet" href="{% static 'mapa/css/campus-dia.css' %}">
 </head>
 {# Esta pantalla no extiende comun/base.html: es un lienzo de pantalla completa. #}
-<body>
+<body{% if campus_restaurado %} class="campus-restaurado"{% endif %}>
 
 
 <div id="escenario">
@@ -30,6 +31,15 @@
     <!-- Monitor IA -->
     <div class="monitor" id="mon-ia">
         <div class="ia">
+            {% if campus_restaurado %}
+            <div class="campus-estado">
+                <span class="campus-check">&#10003;</span>
+                <strong>CAMPUS RESTAURADO</strong>
+                <span>ESTADO: ESTABLE</span>
+                <span>CONTROL: HUMANO</span>
+                <small>RE:CODE COMPLETADO</small>
+            </div>
+            {% else %}
             <div class="ia-retrato"></div>
             <div class="ia-texto">
                 <span class="ruido">▓▒░ 0x4B45524E 0x454C ░▒▓</span>
@@ -42,6 +52,7 @@
             <svg class="ia-pulso" viewBox="0 0 70 30" aria-hidden="true">
                 <path d="M0 18 H22 L27 18 L31 6 L36 26 L40 12 L44 18 H70"/>
             </svg>
+            {% endif %}
         </div>
     </div>
 
