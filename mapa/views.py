@@ -1,6 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.templatetags.static import static
 from django.urls import reverse
 
@@ -27,6 +27,8 @@ def inicio(request):
     """
     alumno = request.user
     vistas = servicios.novelas_vistas(alumno)
+    if 'prologo' not in vistas:
+        return redirect('novela:ver', slug='prologo')
     resueltos = servicios.retos_resueltos(alumno)
     # Se arma con examen_aprobado(), que ya existe en progreso/servicios.py
     aprobados = {m["slug"] for m in MATERIAS if servicios.examen_aprobado(alumno, m["slug"])}

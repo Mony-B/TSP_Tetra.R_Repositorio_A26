@@ -5,14 +5,14 @@ previa. Va aparte de temas.py porque esto es solo presentación.
 
 x / y: posición del edificio en % de mapa/static/mapa/img/mapa_campus.jpg.
 imagen: archivo en mapa/static/mapa/img/ (None = "señal no disponible").
-villano: profe que custodia el edificio, controlado por MARÍA (None = aún sin definir).
+villano: profe que custodia el edificio, bajo influencia del Kernel (None = aún sin definir).
 aliado: quién ayuda al alumno en ese edificio.
 """
 
 EDIFICIOS = {
     "introprog": {
         "codigo": "E-1",
-        "desc": "Primer contacto.\nAquí comenzó todo. La IA tomó el campus y reescribió el conocimiento.\n"
+        "desc": "Primer contacto.\nAlgo alteró los sistemas del campus.\n"
                 "Restaura este edificio para recuperar el control.",
         "x": 31, "y": 17, "imagen": "edificio_e1.jpg"
     },
@@ -45,7 +45,7 @@ EDIFICIOS = {
 KERNEL = {
     "codigo": "KERNEL",
     "nombre": "Kernel",
-    "desc": "El núcleo del sistema.\nDesde aquí MARÍA controla el campus y a cada profesor.\n"
-            "Aprueba el examen de cada edificio para enfrentarla.",
+    "desc": "El núcleo del sistema.\nDesde aquí parece originarse la señal que controla el campus.\n"
+            "Aprueba el examen de cada edificio para enfrentar al Kernel.",
     "x": 54.5, "y": 31, "imagen": "kernel.jpg"
 }

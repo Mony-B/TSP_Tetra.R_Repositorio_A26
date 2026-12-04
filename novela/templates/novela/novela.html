@@ -9,13 +9,17 @@
     <link rel="stylesheet" href="{% static 'novela/engine/monogatari.css' %}">
     <link rel="stylesheet" href="{% static 'novela/estilo.css' %}">
 
+    {{ assets_disponibles|json_script:"novela-assets" }}
     <script>
         // Lo que la novela necesita de Django
         window.NOVELA = {
             materia: "{{ materia.nombre|escapejs }}",
+            slug: "{{ materia.slug|escapejs }}",
+            profesor: "{{ profesor|escapejs }}",
+            disponibles: JSON.parse(document.getElementById("novela-assets").textContent),
             apiAvance: "{% url 'progreso:api_avance' %}",
             apiVista: "{% url 'progreso:api_novela_vista' materia.slug %}",
-            alTerminar: "{% url 'mapa:materia' materia.slug %}",
+            alTerminar: "{{ destino|escapejs }}",
             assets: "{% static 'novela/assets' %}",
         };
     </script>
@@ -26,7 +30,7 @@
     <script src="{% static 'novela/main.js' %}"></script>
 </head>
 <body>
-    <a href="{% url 'novela:saltar' materia.slug %}" class="saltar-novela">Saltar ⏭</a>
+    <form method="post" action="{% url 'novela:saltar' materia.slug %}" class="saltar-form">{% csrf_token %}<button type="submit" class="saltar-novela">Saltar ⏭</button></form>
 
     <div id="monogatari">
         <visual-novel>

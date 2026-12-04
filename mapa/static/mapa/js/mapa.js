@@ -132,7 +132,7 @@
             : `${ed.examen} · ${ed.retos}`;
 
         $("det-villano").textContent = esKernel
-            ? ed.villano
+            ? (ed.villano || "Identidad desconocida")
             : (ed.villano ? `${ed.villano} (controlado)` : "Señal desconocida");
         $("det-aliado-linea").hidden = !ed.aliado;
         $("det-aliado").textContent = ed.aliado || "";

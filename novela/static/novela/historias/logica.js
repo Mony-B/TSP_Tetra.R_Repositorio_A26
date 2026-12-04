@@ -1,48 +1,158 @@
-/* global monogatari, terminarNovela */
-// Introducción de "Lógica y Algoritmos".
-// Las decisiones no cambian la historia, solo la hacen interactiva.
-// Aquí se presentan conceptos que el alumno verá después en los retos.
-
+/* global monogatari, guion, fondo, terminarNovela */
+// Vanessa — Lógica y Algoritmos. Temario integrado v2.0, módulos 1–4.
+// Los capítulos son consecutivos dentro de esta novela, no entre materias.
 monogatari.script({
-	'Start': [
-		'show scene #050505 with fadeIn',
-		'centered ...señal detectada...',
-		'k Hola, {{player.name}}. Llevaba mucho tiempo esperando a que alguien encendiera esta terminal.',
-		'k La escuela está en silencio. Los pasillos parpadean. Y yo... yo estoy atrapado en el código.',
-		{
-			'Choice': {
-				'Dialog': 'k ¿Me vas a ayudar?',
-				'Si': { 'Text': 'Sí, ¿qué necesitas?', 'Do': 'jump Algoritmo' },
-				'Quien': { 'Text': '¿Quién eres?', 'Do': 'jump Algoritmo' }
-			}
-		}
-	],
-
-	'Algoritmo': [
-		'k Para salir necesito que pienses como yo: paso por paso.',
-		'k Eso es un algoritmo. Algo entra, algo se hace con ello y algo sale.',
-		'k Entrada. Proceso. Salida. Recuérdalo... lo vas a necesitar.',
-		'jump Logica'
-	],
-
-	'Logica': [
-		'show scene #0a000a with fadeIn',
-		'k Las puertas de este lugar solo responden a la verdad. Uno o cero.',
-		'k Si escribo p ∧ q, la puerta abre solo si p y q son verdaderas.',
-		'k Si escribo p ∨ q, basta con una.',
-		{
-			'Choice': {
-				'Dialog': 'k ¿Entendiste?',
-				'Si': { 'Text': 'Creo que sí', 'Do': 'jump Final' },
-				'No': { 'Text': 'No del todo', 'Do': 'jump Final' }
-			}
-		}
-	],
-
-	'Final': [
-		'k No importa. Lo vas a ver otra vez en los retos.',
-		'k Encuentra los fragmentos que dejé en cada subtema. Y date prisa: algo más está despertando en la red.',
-		'centered ...conexión perdida...',
-		terminarNovela()
-	]
+    Start: [
+        fondo('logica_1'),
+        ...guion([
+            ['rafa','normal','¿Seguro que es por aquí? Ya pasamos por estas escaleras.'],
+            ['rey','duda','Sí. Bueno, creo.'],
+            ['mony','burla','Qué tranquilidad nos das, Rey.'],
+            ['rubi','seria','Allá está la maestra.'],
+            ['vanessa','normal','¡Hola, chicos! Pásenle. Pongan unas sillitas para que alcancen a ver todos.'],
+            ['rubi','normal','Profe, ¿aquí está bien?'],
+            ['vanessa','normal','Sí, Rubí. Acérquense tantito. Vamos a trabajar con lógica y algoritmos.'],
+            ['rafa','pensando','Profe, ¿usted sabe por qué se bloqueó todo?'],
+            'Vanessa mira hacia el indicador rojo del corredor.',
+            ['vanessa','seria','Hay cosas que no podemos resolver si no sabemos cómo están construidas. Mejor empecemos por ahí.'],
+            ['mony','normal','Bueno, por algo se empieza.']
+        ]),
+        'jump Conjuntos'
+    ],
+    Conjuntos: [
+        fondo('laboratorio'),
+        'centered Módulo 1 · Conjuntos y representación',
+        ...guion([
+            ['vanessa','normal','Un algoritmo es una secuencia finita, ordenada y precisa de pasos que transforma una entrada en una salida.'],
+            ['rafa','pensando','¿Como revisar si un número es par?'],
+            ['vanessa','normal','Exacto. Entrada: n. Proceso: calcular su residuo al dividir entre 2. Salida: par si el residuo es cero; impar si no.'],
+            ['rey','normal','Entonces importa el orden de los pasos.'],
+            ['vanessa','confiada','En el algoritmo, sí. En un conjunto, no. Un conjunto es una colección bien definida de elementos.'],
+            ['rubi','normal','¿Y si un elemento se repite?'],
+            ['vanessa','normal','Se cuenta una sola vez. A = {2, 4, 4, 6} representa el mismo conjunto que {6, 4, 2}. Tiene tres elementos: su cardinalidad es |A| = 3.'],
+            ['mony','burla','O sea que si Rafa se anota tres veces, sigue siendo uno.'],
+            ['rafa','burla','Qué bueno, ya me había multiplicado.'],
+            ['vanessa','normal','Por extensión enumeramos los elementos, como A = {2, 4, 6}. Por comprensión o especificación damos una propiedad: A = {x ∈ ℕ : x es par y 2 ≤ x ≤ 6}.'],
+            ['rubi','duda','Las dos formas describen exactamente los mismos números.'],
+            ['vanessa','normal','Así es. Ahora clasifiquen estos: ∅ es vacío, {5} es unitario, {2, 7} es binario y {1, 2, 3} es finito.'],
+            ['rey','normal','Los naturales son infinitos, porque podemos seguir contando.'],
+            ['vanessa','confiada','Correcto. El universal U contiene todos los elementos del contexto. Si estudiamos las estaciones del salón, U podría ser {1, 2, 3, 4, 5, 6}.'],
+            ['rafa','pensando','¿El vacío es lo mismo que un conjunto que tiene un cero?'],
+            ['rubi','seria','No. El cero sigue siendo un elemento.'],
+            ['vanessa','normal','Exactamente: ∅ tiene cardinalidad 0; {0} tiene cardinalidad 1.']
+        ]),
+        'jump Operaciones'
+    ],
+    Operaciones: [
+        'centered Módulo 2 · Relaciones, operaciones y Venn',
+        ...guion([
+            ['vanessa','normal','Mantengamos U = {1, 2, 3, 4, 5, 6}. A = {1, 2, 3} son equipos revisados; B = {3, 4, 5} son equipos conectados.'],
+            ['rubi','normal','El 3 está en los dos. Entonces 3 ∈ A y 3 ∈ B.'],
+            ['vanessa','normal','Bien. ∈ significa pertenece y ∉ no pertenece. Por ejemplo, 6 ∉ A.'],
+            ['rey','duda','¿Y si pongo {1, 2} ∈ A?'],
+            ['vanessa','normal','No: {1, 2} ⊆ A, porque todos sus elementos pertenecen a A. Pertenencia compara elemento y conjunto; inclusión compara conjuntos.'],
+            ['rubi','normal','Y B no es subconjunto de A porque el 4 y el 5 no están en A.'],
+            ['vanessa','confiada','B ⊈ A. Dos conjuntos son iguales si contienen exactamente los mismos elementos, sin importar el orden.'],
+            ['rafa','pensando','¿Cómo juntamos los equipos sin contar dos veces el 3?'],
+            ['vanessa','normal','Con la unión: A ∪ B = {1, 2, 3, 4, 5}. Reúne los elementos de A, B o ambos.'],
+            ['mony','normal','¿Y si queremos solamente los que están en los dos grupos?'],
+            ['vanessa','normal','Intersección: A ∩ B = {3}.'],
+            ['rey','normal','Entonces A menos B son el 1 y el 2.'],
+            ['vanessa','normal','Sí. A ∖ B = {1, 2}; B ∖ A = {4, 5}. La diferencia depende del orden.'],
+            ['rubi','normal','¿Y los que pertenecen a uno u otro pero no a ambos?'],
+            ['vanessa','confiada','Diferencia simétrica: A △ B = {1, 2, 4, 5}. El complemento de A, respecto de U, es Aᶜ = {4, 5, 6}.'],
+            ['rafa','pensando','¿Cómo se vería eso en un diagrama?'],
+            ['vanessa','normal','Imagina un rectángulo U y dos círculos que se cruzan. En la parte exclusiva de A van 1 y 2; en el cruce, 3; en la exclusiva de B, 4 y 5; fuera de ambos, 6.'],
+            ['rubi','normal','Para la unión pintamos ambos círculos; para la intersección, solo el cruce.'],
+            ['vanessa','normal','Y para A ∖ B pintamos solo la zona exclusiva de A; para el complemento de A, todo el rectángulo que está fuera de A.'],
+            'En la pantalla aparece un contador de equipos conectados. Cambia sin que nadie toque nada.',
+            ['rafa','sorpresa','Profe, ¿por qué cambió eso?'],
+            ['vanessa','seria','No usen los registros reales de los alumnos para las prácticas. Con datos de ejemplo es suficiente.'],
+            ['rubi','seria','Sí, profe.']
+        ]),
+        'jump Proposiciones'
+    ],
+    Proposiciones: [
+        'centered Módulo 3 · Proposiciones y tablas de verdad',
+        ...guion([
+            ['vanessa','normal','Una proposición es un enunciado al que podemos asignar un valor de verdad: verdadero o falso. Por ejemplo, 2 + 2 = 4 es verdadero.'],
+            ['rafa','normal','¿Y la pregunta “está abierto el salón”?'],
+            ['vanessa','normal','Una pregunta no es proposición. Una orden tampoco. “El salón está abierto” sí lo es, aunque aún no sepamos su valor.'],
+            ['rey','duda','¿Simple o compuesta?'],
+            ['vanessa','normal','Una simple no tiene conectores. Una compuesta combina proposiciones mediante conectores. Sean p: el acceso está habilitado, q: el código es válido.'],
+            ['rubi','normal','Negación: ¬p cambia verdadero por falso y falso por verdadero. Es la puerta NOT.'],
+            ['vanessa','confiada','Bien. Conjunción p ∧ q, puerta AND, es verdadera solo si ambas son verdaderas. Disyunción p ∨ q, puerta OR, es verdadera si al menos una es verdadera, incluso si ambas lo son.'],
+            ['mony','normal','Entonces OR no significa que tenga que ser solo una.'],
+            ['vanessa','normal','Exacto. El condicional p → q, si p entonces q, es falso únicamente cuando p es verdadera y q es falsa.'],
+            ['rey','duda','¿Y si p es falsa?'],
+            ['vanessa','normal','El condicional es verdadero en esa fila: no se incumple una promesa cuya condición inicial no se cumple. El bicondicional p ↔ q es verdadero cuando ambas tienen el mismo valor.'],
+            ['rafa','pensando','¿Y cómo hacemos una tabla sin saltarnos ninguna combinación?'],
+            ['vanessa','normal','Con n proposiciones tenemos 2ⁿ filas. Para p y q son cuatro, en este orden: VV, VF, FV, FF.'],
+            ['rubi','normal','AND da V, F, F, F. OR da V, V, V, F.'],
+            ['vanessa','normal','Correcto. NOT p da F, F, V, V. El condicional da V, F, V, V. El bicondicional da V, F, F, V.'],
+            ['mony','pensando','¿Y si conectamos AND con NOT?'],
+            ['vanessa','normal','Una NAND es ¬(p ∧ q): primero AND y después NOT. Sus resultados son F, V, V, V. Así se evalúa un circuito por etapas.'],
+            ['rey','normal','¿Tautología era cuando siempre sale verdadero?'],
+            ['vanessa','confiada','Sí. p ∨ ¬p es tautología; p ∧ ¬p es contradicción porque siempre es falsa; p ∧ q es contingencia porque hay filas verdaderas y falsas.'],
+            'Un indicador se enciende sobre la puerta. Vanessa deja de hablar un instante.',
+            ['rafa','pensando','¿Y si el sistema marca una condición como verdadera aunque no lo sea?'],
+            ['vanessa','seria','Por eso verificamos la lógica y las entradas. Que un sistema produzca una respuesta no significa que sea correcta.'],
+            ['rubi','normal','Hay que comprobarla.'],
+            ['vanessa','normal','Así es. Sigamos.']
+        ]),
+        'jump Demostracion'
+    ],
+    Demostracion: [
+        'centered Módulo 4 · Álgebra de proposiciones y demostración',
+        ...guion([
+            ['vanessa','normal','Simplificar una expresión lógica significa escribir otra equivalente con menos operaciones. Ambas deben tener los mismos valores de verdad.'],
+            ['rubi','normal','¿Con las leyes de De Morgan?'],
+            ['vanessa','confiada','Sí: ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q. Al distribuir la negación, cambia AND por OR o viceversa.'],
+            ['rey','duda','¿Y la negación dos veces?'],
+            ['vanessa','normal','Doble negación: ¬¬p ≡ p. Identidad: p ∧ V ≡ p y p ∨ F ≡ p. Dominación: p ∨ V ≡ V y p ∧ F ≡ F.'],
+            ['rafa','pensando','¿Si pongo p dos veces sirve de algo?'],
+            ['vanessa','normal','Idempotencia: p ∧ p ≡ p y p ∨ p ≡ p. Conmutativa: p ∧ q ≡ q ∧ p, igual con OR.'],
+            ['mony','normal','¿Asociativa es cambiar los paréntesis?'],
+            ['vanessa','normal','Exacto, (p ∧ q) ∧ r ≡ p ∧ (q ∧ r), y también con OR. La distributiva permite p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r); también p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r).'],
+            ['rubi','normal','Absorción: p ∨ (p ∧ q) ≡ p.'],
+            ['vanessa','confiada','Y p ∧ (p ∨ q) ≡ p. Probemos: ¬(p ∨ q) ∧ ¬p se transforma por De Morgan en (¬p ∧ ¬q) ∧ ¬p; agrupamos y aplicamos idempotencia: ¬p ∧ ¬q.'],
+            ['rey','normal','¿Para qué sirven las formas normales?'],
+            ['vanessa','normal','Para organizar fórmulas. Un literal es una variable o su negación. La forma normal disyuntiva, FND, es OR de términos AND, por ejemplo (p ∧ q) ∨ (¬p ∧ r).'],
+            ['rubi','normal','La FNC sería AND de cláusulas OR.'],
+            ['vanessa','normal','Sí: (p ∨ q) ∧ (¬p ∨ r). Distribuyendo p ∧ (q ∨ r) obtenemos la FND (p ∧ q) ∨ (p ∧ r). La expresión original ya es FNC si consideramos p una cláusula de un literal.'],
+            ['rafa','pensando','¿Y cómo demostramos algo que no se puede revisar con cuatro filas?'],
+            ['vanessa','normal','Hay distintos métodos. Por contrapositiva, para probar p → q demostramos ¬q → ¬p. Por ejemplo, si n² es par entonces n es par: si n es impar, n = 2k+1, y n² = 4k²+4k+1 también es impar.'],
+            ['rey','duda','¿Reducción al absurdo es suponer lo contrario?'],
+            ['vanessa','normal','Sí. Supón que existe un mayor número natural N. Entonces N+1 también es natural y mayor que N. Contradicción; por tanto no hay un mayor natural.'],
+            ['rubi','normal','¿Y la inducción?'],
+            ['vanessa','normal','Sirve para demostrar propiedades sobre naturales. Tiene caso base, hipótesis inductiva y paso inductivo. Demostremos 1+2+…+n = n(n+1)/2 para n ≥ 1.'],
+            ['mony','pensando','Con n = 1, los dos lados dan 1.'],
+            ['vanessa','normal','Bien. Hipótesis: supongamos que vale para k. Paso: sumamos k+1 a k(k+1)/2 y obtenemos (k+1)(k+2)/2, justo la fórmula para k+1. Queda demostrada por inducción.'],
+            ['rafa','pensando','¿La recursión es algo parecido?'],
+            ['vanessa','normal','Es una técnica algorítmica: resolver un problema llamando a la misma operación sobre una instancia más pequeña. Necesita un caso base. Por ejemplo, 0! = 1 y n! = n·(n−1)! para n positivo. Así 3! = 3·2·1 = 6.'],
+            ['rey','normal','Sin caso base puede seguir llamándose sin detenerse.'],
+            ['vanessa','normal','Correcto. Depurar es localizar y corregir errores. Un error lógico produce resultados incorrectos aunque el programa se ejecute. Prueba entradas normales y casos límite, como n = 0.'],
+            ['rubi','normal','¿Complejidad es cuántos recursos necesita el algoritmo?'],
+            ['vanessa','normal','Es cómo crece el tiempo o la memoria respecto del tamaño n de la entrada. Un recorrido de n elementos es O(n); dos recorridos anidados de n cada uno, O(n²); consultar una posición conocida de una lista suele ser O(1).'],
+            ['mony','burla','O sea, no hacer veinte vueltas si con una sale.'],
+            ['vanessa','normal','Siempre que la solución sea correcta. Nunca sacrifiquen las pruebas por terminar más rápido.']
+        ]),
+        'jump Final'
+    ],
+    Final: [
+        fondo('logica_2'),
+        ...guion([
+            ['rafa','normal','Profe, ¿con esto ya podemos recuperar el edificio?'],
+            ['vanessa','normal','Ya tienen las herramientas para intentarlo. Practiquen con los retos y después presenten el examen.'],
+            ['rubi','normal','Gracias, profe.'],
+            'Vanessa observa el corredor. Baja la voz.',
+            ['vanessa','seria','Hace tiempo alguien creyó que bastaba con que un sistema siguiera sus reglas. Nadie se preguntó si esas reglas eran correctas para las personas.'],
+            ['rey','duda','¿Se refiere a...?'],
+            ['vanessa','normal','A los ejercicios. Revisen siempre sus resultados, muchachos.'],
+            'El indicador de la puerta vuelve a apagarse.',
+            ['mony','seria','Va. Vamos a hacer los retos.'],
+            ['rubi','normal','Te esperamos del otro lado.']
+        ]),
+        terminarNovela()
+    ]
 });

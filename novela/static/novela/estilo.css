@@ -39,3 +39,25 @@
 	text-decoration: none;
 }
 .saltar-novela:hover { color: #00ff00; border-color: #00ff00; }
+
+/* Retratos cuadrados del equipo y docentes: espacio libre para el texto. */
+#monogatari [data-character] {
+    width: min(48vw, 44vh);
+    height: min(48vw, 44vh);
+    max-width: 90%;
+    max-height: 56%;
+    object-fit: cover;
+    bottom: 31% !important;
+    border: 1px solid #57404d;
+    border-radius: 8px;
+    box-shadow: 0 8px 36px #000b;
+}
+#monogatari [data-component="text-box"] {
+    background: rgba(11, 10, 13, .94);
+    border-top: 2px solid #e3262f;
+    color: #ece8f0;
+}
+#monogatari [data-component="text-box"] [data-content="text"] { color: #ece8f0; }
+#monogatari [data-component="centered-dialog"] { color: #ece8f0; text-shadow: 0 2px 5px #000; }
+.saltar-novela { color: #ece8f0; border-color: #68505a; cursor: pointer; }
+.saltar-novela:hover { color: #fff; border-color: #e3262f; }

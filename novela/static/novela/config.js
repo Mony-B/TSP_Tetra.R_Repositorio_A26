@@ -43,10 +43,10 @@ monogatari.settings({
 	},
 	'Storage': {
 		'Adapter': 'LocalStorage',
-		'Store': 'ReCode',
+		'Store': 'ReCode-novela-' + NOVELA.slug,
 		'Endpoint': ''
 	},
-	'AllowRollback': true,
+	'AllowRollback': false,
 	'ExperimentalFeatures': false,
 	'Screenshots': false
 });
@@ -62,13 +62,71 @@ monogatari.storage({
 	player: { name: '' }
 });
 
-// Personaje compartido por todas las novelas: la entidad que guía al alumno.
-monogatari.characters({
-	'k': {
-		name: 'K3RN3L',
-		color: '#00ff00'
-	}
-});
+// Los retratos son cuadrados, no sprites de cuerpo completo.
+const reparto = {
+    rafa: ['Rafa', '#7bd7ff'],
+    rubi: ['Rubí', '#f19ec4'],
+    rey: ['Rey', '#f2cc81'],
+    mony: ['Mony', '#e3b3ff'],
+    vanessa: ['Vanessa', '#9ee4d5'],
+    sodel: ['Sodel', '#9ee4d5'],
+    carlos: ['Carlos', '#9ee4d5'],
+    aldonso: ['Aldonso', '#9ee4d5'],
+    zepeda: ['Cepeda', '#9ee4d5']
+};
+const disponibles = new Set(NOVELA.disponibles);
+const personajes = {};
+for (const [id, [name, color]] of Object.entries(reparto)) {
+    const sprites = {};
+    for (const ruta of disponibles) {
+        const prefijo = 'characters/' + id + '/';
+        if (ruta.startsWith(prefijo)) {
+            const archivo = ruta.slice(prefijo.length);
+            sprites[archivo.replace(/\.jpg$/, '')] = archivo;
+        }
+    }
+    personajes[id] = { name, color, directory: id, sprites };
+}
+monogatari.characters(personajes);
+const escenas = {};
+for (const ruta of disponibles) {
+    if (ruta.startsWith('scenes/')) {
+        const archivo = ruta.slice('scenes/'.length);
+        escenas[archivo.replace(/\.jpg$/, '')] = archivo;
+    }
+}
+monogatari.assets('scenes', escenas);
+
+// Cada línea usa un solo retrato; si falta la imagen, se conserva el diálogo.
+window.guion = function (filas) {
+    const comandos = [];
+    let anterior = null;
+    for (const fila of filas) {
+        if (typeof fila === 'string') {
+            if (anterior) comandos.push('hide character ' + anterior);
+            anterior = null;
+            comandos.push(fila);
+            continue;
+        }
+        const [id, expresion, dialogo] = fila;
+        const sprite = personajes[id].sprites[expresion] ? expresion :
+            (personajes[id].sprites.normal ? 'normal' : null);
+        if (anterior && (anterior !== id || !sprite)) {
+            comandos.push('hide character ' + anterior);
+            anterior = null;
+        }
+        if (sprite) {
+            comandos.push('show character ' + id + ' ' + sprite + ' at center');
+            anterior = id;
+        }
+        comandos.push(id + ' ' + dialogo);
+    }
+    if (anterior) comandos.push('hide character ' + anterior);
+    return comandos;
+};
+window.fondo = function (id) {
+    return 'show scene ' + (escenas[id] ? id : '#101019') + ' with fadeIn';
+};
 
 // Paso final de cada historia: avisa a Django (progreso) y regresa a la materia.
 window.terminarNovela = function () {
