@@ -176,7 +176,7 @@ EJERCICIOS = {
         "titulo": "Elimina las rutas absolutas",
         "bitcoins": 30,
         "consigna": "Dispara a las rutas absolutas",
-        "contexto": "Una ruta absoluta empieza en la raíz (/).",
+        "contexto": "Una ruta absoluta empieza en la raíz.",
         "tandas": [
             [
                 _b("/home/ana", True, "empieza en la raíz /."),
