@@ -1,0 +1,27 @@
+/* Capa HUD narrativa: no intercepta clics, no tapa el cuadro de diálogo. */
+.rec-efecto { position: fixed; inset: 0; z-index: 80; pointer-events: none; color: #f1e9ee; font: 14px/1.4 'Courier New', monospace; animation: rec-aparecer 2.8s ease both; }
+.rec-efecto::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 35%, rgba(8, 5, 13, .62) 100%); }
+.rec-panel { position: absolute; box-sizing: border-box; top: max(52px, 6vh); right: max(12px, 3vw); width: min(280px, 86vw); padding: 14px; border: 1px solid #c83744; background: rgba(12, 10, 17, .95); box-shadow: 0 8px 25px #0008; border-radius: 3px; }
+.rec-panel-top { color: #bdb0bf; font-size: 11px; letter-spacing: .13em; border-bottom: 1px solid #59434f; padding-bottom: 6px; margin-bottom: 8px; }
+.rec-panel strong { color: #ff8b95; font-size: 13px; letter-spacing: .04em; }
+.rec-panel p { margin: 8px 0 0; font-size: 12px; }
+.rec-panel pre { margin: 10px 0 0; font: inherit; white-space: pre-wrap; }
+.rec-panel pre span { color: #ff8b95; }
+.rec-reticula { height: 54px; margin: 10px 0; border: 1px dashed #e56b77; background: linear-gradient(90deg, transparent 49.5%, #b24e5c 50%, transparent 50.5%), linear-gradient(transparent 49%, #b24e5c 50%, transparent 51%); }
+.rec-vigilancia::before { border: 2px solid #b24e5c; }
+.rec-interferencia::before { background: linear-gradient(transparent 0%, #b0454e22 50%, transparent 100%), radial-gradient(ellipse, transparent 25%, #08060c99 100%); }
+.rec-signal { display: flex; gap: 4px; align-items: flex-end; height: 22px; margin-top: 10px; }
+.rec-signal i { width: 12px; height: 20%; background: #e56b77; }
+.rec-signal i:nth-child(2) { height: 40%; }.rec-signal i:nth-child(3) { height: 60%; }.rec-signal i:nth-child(4) { height: 80%; opacity: .2; }.rec-signal i:nth-child(5) { height: 100%; opacity: .2; }
+.rec-panel svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+.rec-eje { fill: none; stroke: #837580; stroke-width: 1; }
+.rec-curva { fill: none; stroke-width: 2; stroke: #f6d2d6; }
+.rec-despues { color: #ff8b95; stroke: #ff8b95; animation: rec-despues 2.8s linear both; }
+.rec-antes { animation: rec-antes 2.8s linear both; }
+.rec-matriz { position: relative; height: 75px; text-align: center; letter-spacing: .2em; }
+.rec-matriz pre { position: absolute; inset: 0; }
+@keyframes rec-aparecer { 0% { opacity: 0; } 12%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes rec-antes { 0%, 30% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes rec-despues { 0%, 30% { opacity: 0; } 40%, 100% { opacity: 1; } }
+@media (max-width: 600px) { .rec-panel { top: 48px; right: 10px; padding: 10px; width: min(220px, 70vw); } .rec-panel pre { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .rec-efecto, .rec-antes, .rec-despues { animation: none; } .rec-antes { opacity: 0; } .rec-despues { opacity: 1; } }

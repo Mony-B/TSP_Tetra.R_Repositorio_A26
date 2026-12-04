@@ -1,0 +1,52 @@
+/* global monogatari, guion, fondo, terminarNovela */
+// Charla narrativa; los retos amplían los conceptos del temario.
+monogatari.script({
+    Start: [
+        fondo("linux_1"),
+        ...guion([
+            ["carlos", "normal", "¿Qué pasó, muchachos? ¿Cómo están?"],
+            ["rafa", "normal", "Profe, tenemos unas preguntitas."],
+            ["mony", "burla", "Uy, ya empezó."],
+            ["carlos", "normal", "A ver, Rafa, dime."],
+            ["rafa", "pensando", "¿Por qué todo lo que está pasando tiene que ver con algo que se llama Kernel?"],
+            ["carlos", "normal", "Técnicamente, el kernel es el núcleo del sistema operativo: administra memoria, procesador y dispositivos."],
+            ["rubi", "normal", "¿Entonces Linux es el kernel?"],
+            ["carlos", "normal", "En sentido estricto, sí. Una distribución integra ese núcleo con herramientas. Linux es software libre: se puede estudiar, modificar y compartir según su licencia."],
+            ["rey", "normal", "¿Y desde aquí podemos revisar qué está pasando?"],
+            ["carlos", "normal", "Desde la terminal. Bash interpreta comandos; el prompt indica que espera instrucciones. Un comando puede llevar opciones y argumentos. Distingue mayúsculas y minúsculas."],
+            ["rafa", "pensando", "¿Y cómo sé dónde estoy?"],
+            ["carlos", "normal", "pwd muestra tu ubicación y whoami tu usuario. clear limpia la pantalla y echo imprime mensajes. Consulta man, --help o help si no conoces un comando."],
+            ["mony", "normal", "¿Y para no escribir todo?"],
+            ["carlos", "normal", "Con Tab autocompletas y con las flechitas consultas el historial."],
+            ["rafa", "burla", "Ah, qué bonito."],
+            ["carlos", "normal", "/ es la raíz; ~ es tu directorio personal. /bin tiene ejecutables, /etc configuraciones, /tmp archivos temporales y /var/log bitácoras."],
+            ["rubi", "normal", "Una ruta absoluta empieza desde la raíz y una relativa desde donde estamos."],
+            ["carlos", "normal", "Exacto. cd cambia de directorio; .. es el padre y . el actual. ls lista el contenido, -l muestra detalles y -a incluye archivos ocultos."],
+            ["rafa", "pensando", "¿Ocultos? A ver, profe..."],
+            ["rubi", "seria", "Espérate."],
+            ["carlos", "burla", "Jajaja. Primero sus archivos: mkdir crea carpetas, -p permite rutas anidadas, touch crea archivos vacíos, cp copia y mv mueve o renombra. Para copiar directorios, cp -r."],
+            ["rey", "normal", "¿Y para borrar?"],
+            ["carlos", "normal", "rm elimina archivos, rmdir directorios vacíos y rm -r directorios con contenido. Cuidado: aquí no hay papelera."],
+            ["mony", "burla", "No le enseñe eso a Rafa todavía."],
+            ["rafa", "molesto", "Ay, ¿por qué yo?"],
+            ["carlos", "normal", "Para leer archivos: cat muestra todo, less permite navegar y head o tail muestran las primeras o últimas líneas. nano permite editar texto."],
+            ["rafa", "pensando", "¿Y si queremos buscar algo específico?"],
+            ["carlos", "normal", "find localiza archivos y grep busca texto dentro de ellos. Una tubería conecta la salida de un comando con otro y > redirige la salida a un archivo."],
+            {"efecto": "terminal"},
+            ["rey", "duda", "¿Y ahora?"],
+            ["carlos", "seria", "Permisos. ls -l muestra propietario, grupo y permisos de cada categoría: r para leer, w para escribir y x para ejecutar. chmod modifica permisos si tienes autorización, por ejemplo chmod +x en un script propio."],
+            ["rafa", "normal", "¿Y si simplemente nos damos todos los permisos?"],
+            ["carlos", "normal", "No, Rafa. Que puedas acceder a algo no significa que debas hacerlo. Hay información que pertenece a otras personas."],
+            ["rubi", "normal", "¿Podemos saber qué procesos están activos?"],
+            ["carlos", "normal", "Con ps. df -h muestra espacio disponible y Ctrl+C permite interrumpir un proceso en primer plano."],
+            ["rafa", "pensando", "Profe... ¿usted sabe quién dejó esos procesos funcionando?"],
+            {"efecto": "registro"},
+            ["carlos", "seria", "Sé que hay registros que ya no están donde deberían. Y otros que alguien intentó modificar."],
+            ["mony", "normal", "Qué conveniente..."],
+            ["carlos", "normal", "Revisen bien lo que encuentren. No todo lo que diga una pantalla tiene que ser cierto."],
+            ["rafa", "normal", "Va, profe. Ya entendí."],
+            ["carlos", "burla", "Eso espero, Rafa. Jajaja. Nos vemos al rato."]
+        ]),
+        terminarNovela()
+    ]
+});

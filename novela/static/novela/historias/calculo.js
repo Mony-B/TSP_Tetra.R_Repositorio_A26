@@ -1,0 +1,50 @@
+/* global monogatari, guion, fondo, terminarNovela */
+// Charla narrativa; los retos amplían los conceptos del temario.
+monogatari.script({
+    Start: [
+        fondo("calculo_1"),
+        ...guion([
+            ["aldonso", "normal", "¡Miren nada más! Hasta que se aparecen."],
+            ["mony", "normal", "¿Cómo está, profe? Necesitamos que nos ayude con unas cosas."],
+            ["aldonso", "burla", "Ah, bueno. Casi nada, ¿verdad? ¿Sí se acuerdan de Cálculo?"],
+            ["rey", "normal", "Algo, profe."],
+            ["aldonso", "normal", "Miren, una desigualdad determina qué valores cumplen una condición."],
+            ["rubi", "normal", "¿Como saber si una coordenada está dentro de una región?"],
+            ["aldonso", "normal", "Exactamente. Una desigualdad lineal delimita con una recta; una cuadrática, con una parábola. Por ejemplo, (1, 1) cumple y ≤ x + 2. Sustituyan el punto para comprobarlo."],
+            ["rey", "duda", "¿Y si tenemos una fracción?"],
+            ["aldonso", "normal", "En las racionales revisen dónde el denominador vale cero y los signos por intervalos. Si las condiciones se combinan con AND, deben cumplirse simultáneamente."],
+            ["rafa", "pensando", "¿Y el valor absoluto?"],
+            ["aldonso", "normal", "Es distancia respecto al cero: |x| ≤ 3 equivale a −3 ≤ x ≤ 3. Para expresiones complicadas separamos casos según el signo. Si multiplican o dividen por un negativo, inviertan la desigualdad."],
+            ["mony", "normal", "Ah, esa siempre se me olvidaba."],
+            ["aldonso", "burla", "Por eso se los estoy recordando. Jajaja."],
+            ["aldonso", "normal", "Una parábola representa también trayectorias. Sus raíces son los cortes con el eje horizontal, cuando existen; el vértice es el máximo o mínimo y la concavidad indica hacia dónde abre."],
+            ["rey", "normal", "¿Eso sirve para calcular dónde caerá algo?"],
+            ["aldonso", "normal", "Claro. Una trayectoria parabólica ideal depende de la velocidad inicial, el ángulo y la gravedad."],
+            ["rubi", "normal", "¿Y cómo sabemos qué valores admite una función?"],
+            ["aldonso", "normal", "El dominio contiene las entradas permitidas y el rango sus resultados posibles. Evaluamos sustituyendo valores. Las lineales, polinomiales y racionales tienen gráficas distintas; revisen intersecciones y posibles asíntotas."],
+            ["mony", "normal", "¿Y para mover una gráfica sin hacer todo de nuevo?"],
+            ["aldonso", "normal", "Transformaciones: desplazamientos, reflexiones, estiramientos y compresiones. f(x)+2 sube dos unidades. Si f(−x)=f(x), es par; si f(−x)=−f(x), es impar."],
+            ["rey", "normal", "También podemos combinar funciones."],
+            ["aldonso", "normal", "Sí. En f(g(x)) primero evalúan g. Una función inversa deshace la original cuando existe; puede ser necesario restringir el dominio."],
+            ["rafa", "pensando", "¿Y las exponenciales y los logaritmos?"],
+            ["aldonso", "normal", "Son inversas con la misma base válida. El logaritmo de un producto es suma, el de un cociente es resta y el de una potencia permite pasar el exponente multiplicando, dentro del dominio."],
+            {"efecto": "grafica"},
+            ["mony", "sorpresa", "Profe, ¿eso debería estar pasando?"],
+            ["aldonso", "seria", "No precisamente."],
+            ["aldonso", "normal", "Un límite indica a qué valor se aproxima una función. Si sustituir da una indeterminación, pueden simplificar, factorizar o racionalizar. Por ejemplo, (x²−1)/(x−1) tiende a 2 cuando x tiende a 1."],
+            ["aldonso", "normal", "Los límites infinitos pueden indicar asíntotas verticales; los límites en el infinito describen el comportamiento a grandes valores y posibles asíntotas horizontales."],
+            ["rubi", "normal", "Y la derivada nos dice cómo cambia."],
+            ["aldonso", "normal", "Exacto. Es la pendiente de la tangente. La de x³ es 3x²; la de eˣ es eˣ y la de ln(x) es 1/x. Usen las reglas de suma, producto y cociente según corresponda."],
+            ["mony", "normal", "¿Y cuando hay una función dentro de otra?"],
+            ["aldonso", "normal", "Regla de la cadena: derivada externa por interna. Por ejemplo, (2x+1)³ deriva a 6(2x+1)². Si hay variables sin despejar, derivación implícita: x²+y²=1 da 2x+2y·dy/dx=0."],
+            ["aldonso", "normal", "Para productos, cocientes o exponentes complicados, la derivación logarítmica permite tomar logaritmos y aplicar sus propiedades antes de derivar."],
+            {"efecto": "alerta"},
+            ["aldonso", "seria", "Una cosa, muchachos. Que un sistema pueda calcular lo que va a ocurrir no significa que tenga derecho a decidirlo todo."],
+            ["rubi", "duda", "¿Lo dice por algo en especial, profe?"],
+            ["aldonso", "normal", "Ustedes hagan bien las cosas. Con eso ya vamos ganando."],
+            ["rafa", "normal", "Va, profe. Gracias."],
+            ["aldonso", "normal", "Primero aprueben ese examen y luego hablamos."]
+        ]),
+        terminarNovela()
+    ]
+});

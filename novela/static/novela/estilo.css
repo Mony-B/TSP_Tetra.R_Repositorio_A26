@@ -61,3 +61,29 @@
 #monogatari [data-component="centered-dialog"] { color: #ece8f0; text-shadow: 0 2px 5px #000; }
 .saltar-novela { color: #ece8f0; border-color: #68505a; cursor: pointer; }
 .saltar-novela:hover { color: #fff; border-color: #e3262f; }
+
+/* Código de los apoyos visuales */
+#monogatari pre,
+#monogatari pre code {
+    background: #10131c !important;
+    color: #a8dcff !important;
+    text-align: left;
+}
+
+#monogatari pre {
+    padding: 12px;
+    border-radius: 6px;
+}
+
+/* Código de los apoyos visuales */
+#monogatari pre,
+#monogatari pre code {
+    background: #10131c !important;
+    color: #a8dcff !important;
+    text-align: left;
+}
+
+#monogatari pre {
+    padding: 12px;
+    border-radius: 6px;
+}

@@ -8,6 +8,7 @@
     <!-- Monogatari (motor de novela visual) servido por Django como estáticos -->
     <link rel="stylesheet" href="{% static 'novela/engine/monogatari.css' %}">
     <link rel="stylesheet" href="{% static 'novela/estilo.css' %}">
+    <link rel="stylesheet" href="{% static 'novela/efectos.css' %}">
 
     {{ assets_disponibles|json_script:"novela-assets" }}
     <script>
@@ -26,8 +27,11 @@
     <script src="{% static 'comun/js/recode.js' %}"></script>
     <script src="{% static 'novela/engine/monogatari.js' %}"></script>
     <script src="{% static 'novela/config.js' %}"></script>
+    <script src="{% static 'novela/efectos.js' %}"></script>
+    <script src="{% static 'novela/apoyos.js' %}"></script>
     <script src="{% static historia %}"></script>
     <script src="{% static 'novela/main.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'novela/apoyos.css' %}">
 </head>
 <body>
     <form method="post" action="{% url 'novela:saltar' materia.slug %}" class="saltar-form">{% csrf_token %}<button type="submit" class="saltar-novela">Saltar ⏭</button></form>

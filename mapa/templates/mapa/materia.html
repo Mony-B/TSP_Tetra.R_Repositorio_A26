@@ -17,6 +17,17 @@
 
     <main class="body">
         <div class="grid-wrap">
+            
+            <div class="exam-card" style="margin-top: 0; margin-bottom: 20px;">
+            <span>
+                <span class="name">Historia de la materia</span>
+                <span class="st">Repasa los diálogos y conceptos</span>
+            </span>
+            <a class="go" href="{% url 'novela:ver' materia.slug %}">
+                ↻ Volver a ver historia
+            </a>
+        </div>
+
             <div class="grid">
                 {% for reto in retos %}
                 <a href="{{ reto.url }}" class="reto{% if reto.resuelto %} done{% endif %}" style="--card-accent: {% if reto.resuelto %}#19ffb4{% else %}{{ reto.acento }}{% endif %};">
