@@ -29,9 +29,11 @@
     <script src="{% static 'novela/config.js' %}"></script>
     <script src="{% static 'novela/efectos.js' %}"></script>
     <script src="{% static 'novela/apoyos.js' %}"></script>
+    <script src="{% static 'novela/decisiones.js' %}"></script>
     <script src="{% static historia %}"></script>
     <script src="{% static 'novela/main.js' %}"></script>
     <link rel="stylesheet" href="{% static 'novela/apoyos.css' %}">
+    <link rel="stylesheet" href="{% static 'novela/decisiones.css' %}">
 </head>
 <body>
     <form method="post" action="{% url 'novela:saltar' materia.slug %}" class="saltar-form">{% csrf_token %}<button type="submit" class="saltar-novela">Saltar ⏭</button></form>
@@ -51,5 +53,6 @@
             <help-screen></help-screen>
         </visual-novel>
     </div>
+    <script src="{% static 'novela/musica_ambiental.js' %}"></script>
 </body>
 </html>

@@ -19,6 +19,8 @@ la app batalla (R82b). Las respuestas correctas nunca llegan al navegador.
   <link rel="stylesheet" href="{% static 'comun/css/reto.css' %}">
   <link rel="stylesheet" href="{% static 'batalla/css/examen.css' %}">
   <link rel="stylesheet" href="{% static 'batalla_final/css/batalla_final.css' %}">
+  <link rel="stylesheet" href="{% static 'batalla_final/css/narrativa_final.css' %}">
+  <link rel="stylesheet" href="{% static 'novela/decisiones.css' %}">
 </head>
 <body class="pantalla-reto batalla-final">
   {% url 'mapa:inicio' as url_menu %}
@@ -154,5 +156,8 @@ la app batalla (R82b). Las respuestas correctas nunca llegan al navegador.
 
   <script src="{% static 'comun/js/recode.js' %}"></script>
   <script src="{% static 'batalla_final/js/juego.js' %}"></script>
+  <script src="{% static 'novela/decisiones.js' %}"></script>
+  <script src="{% static 'batalla_final/js/narrativa_final.js' %}"></script>
+  <script src="{% static 'novela/musica_ambiental.js' %}"></script>
 </body>
 </html>

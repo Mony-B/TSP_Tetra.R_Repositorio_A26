@@ -1,0 +1,72 @@
+/* Todo queda encapsulado en la narrativa y el cierre; no afecta a los retos. */
+#nf-dialogo { --nf-acento:#ff5268; --nf-suave:#ffc0c9; position:fixed; inset:0; margin:0; width:100%; height:100vh; height:100dvh; max-width:none; max-height:none; padding:0; border:0; background:#080c14; color:#edf5ff; overflow:hidden; font-family:inherit; isolation:isolate; }
+#nf-dialogo:not([open]), #nf-dialogo [hidden] { display:none !important; }
+#nf-dialogo::backdrop { background:#06080e; }
+#nf-dialogo[data-color="azul"] { --nf-acento:#65dfff; --nf-suave:#b9ecff; }
+#nf-dialogo * { box-sizing:border-box; }
+#nf-dialogo .nf-fondo,#nf-dialogo .nf-velo,#nf-dialogo .nf-particulas,#nf-dialogo .nf-interferencia { position:absolute; inset:0; pointer-events:none; z-index:-1; }
+#nf-dialogo .nf-fondo { background-size:cover; background-position:center; opacity:.87; transition:filter 1.2s ease; }
+#nf-dialogo .nf-velo { background:linear-gradient(180deg,rgba(4,7,14,.9),transparent 29%,transparent 45%,rgba(4,7,14,.97) 100%); box-shadow:inset 0 0 90px #070b15; }
+#nf-dialogo[data-color="azul"] .nf-fondo { filter:hue-rotate(12deg) saturate(.8); }
+#nf-dialogo[data-color="azul"] .nf-velo { box-shadow:inset 0 0 85px #164964; }
+#nf-dialogo[data-amenaza="true"] .nf-velo { box-shadow:inset 0 0 70px #bc153f99; }
+#nf-dialogo .nf-header { position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:clamp(12px,2vw,28px); z-index:5; background:linear-gradient(#03060de0,transparent); }
+#nf-dialogo .nf-marca { font-size:.72rem; letter-spacing:.16em; color:var(--nf-acento); font-weight:700; }
+#nf-dialogo h1 { font-size:clamp(1rem,2.2vw,1.75rem); margin:4px 0 0; color:#f3f7ff; }
+#nf-dialogo .nf-controles { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+#nf-dialogo button,#nf-dialogo a { font:inherit; cursor:pointer; text-decoration:none; color:#eef6ff; background:#101925e8; border:1px solid var(--nf-acento); border-radius:5px; padding:10px 16px; line-height:1.2; }
+#nf-dialogo button:focus-visible,#nf-dialogo a:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+#nf-dialogo .nf-controles button,#nf-dialogo .nf-controles a { font-size:.8rem; padding:8px 10px; }
+#nf-dialogo .nf-retrato { position:absolute; inset:12% 0 26%; display:grid; place-items:center; pointer-events:none; }
+#nf-dialogo .nf-retrato img { display:block; width:min(44vw,44vh,460px); max-width:90%; max-height:100%; aspect-ratio:1; object-fit:contain; border-radius:8px; border:1px solid #8297ad55; box-shadow:0 15px 60px #03070dc9; }
+#nf-dialogo .nf-retrato img[data-personaje="maria"] { border-color:var(--nf-acento); box-shadow:0 0 38px var(--nf-acento); }
+#nf-dialogo .nf-retrato img.nf-entrada { animation:nf-aparece .28s ease-out both; }
+#nf-dialogo .nf-pie { position:absolute; z-index:4; bottom:0; left:0; right:0; padding:clamp(12px,2vw,28px); max-width:1100px; margin:auto; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+#nf-dialogo .nf-conversacion { width:100%; background:#080e1aef; border:1px solid var(--nf-acento); border-left:4px solid var(--nf-acento); border-radius:6px; padding:clamp(14px,2vw,25px); }
+#nf-dialogo .nf-etiqueta { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+#nf-dialogo #nf-personaje { font-size:1.1rem; }
+#nf-dialogo #nf-contador { font-size:.75rem; color:#b5c9df; }
+#nf-dialogo #nf-texto { font-size:clamp(1rem,1.7vw,1.3rem); line-height:1.45; margin:12px 0; min-height:3em; }
+#nf-dialogo .nf-progreso { height:3px; background:#6a7c9133; overflow:hidden; border-radius:3px; }
+#nf-dialogo .nf-progreso i { display:block; height:100%; background:var(--nf-acento); transition:width .2s; }
+#nf-dialogo #nf-siguiente { background:#111d2f; border-color:var(--nf-acento); font-weight:700; min-width:150px; }
+#nf-dialogo .nf-aviso { position:absolute; z-index:3; top:18%; left:clamp(12px,3vw,38px); max-width:min(360px,85vw); padding:12px 16px; background:#07101aed; border-left:3px solid var(--nf-acento); border:1px solid var(--nf-acento); box-shadow:0 0 16px #03070c; }
+#nf-dialogo .nf-aviso strong,#nf-dialogo .nf-aviso span { display:block; }
+#nf-dialogo .nf-aviso strong { color:var(--nf-acento); font-size:.85rem; letter-spacing:.07em; }
+#nf-dialogo .nf-aviso span { color:var(--nf-suave); font-size:.76rem; line-height:1.5; margin-top:5px; }
+#nf-dialogo .nf-interferencia { z-index:2; opacity:0; background:repeating-linear-gradient(0deg,transparent 0 8px,#8ad2ff20 9px 11px,transparent 12px 15px); }
+#nf-dialogo.nf-glitch .nf-interferencia { animation:nf-glitch .65s ease-out both; }
+#nf-dialogo.nf-glitch .nf-fondo { animation:nf-temblor .45s ease-out both; }
+#nf-dialogo .nf-particulas { z-index:0; opacity:.25; background-image:radial-gradient(circle at 15% 25%,var(--nf-acento) 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,var(--nf-acento) 0 1px,transparent 2px); background-size:130px 160px,180px 170px; animation:nf-flotar 18s linear infinite; }
+#nf-dialogo .nf-cinematica { position:absolute; inset:0; z-index:2; background:#03070e; overflow:hidden; }
+#nf-dialogo .nf-cinematica img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; animation:nf-zoom 12s ease-out both; }
+#nf-dialogo .nf-cinematica::after { content:""; position:absolute; inset:0; pointer-events:none; border-top:clamp(10px,3vh,30px) solid #03060c; border-bottom:clamp(10px,3vh,30px) solid #03060c; background:linear-gradient(0deg,#03070eea,transparent 31%); }
+#nf-dialogo .nf-cine-texto { position:absolute; z-index:1; bottom:13%; left:6%; right:6%; text-align:center; animation:nf-aparece 1.3s both; text-shadow:0 2px 16px #000; }
+#nf-dialogo .nf-cine-texto small { color:var(--nf-suave); letter-spacing:.1em; font-size:.7rem; }
+#nf-dialogo .nf-cine-texto h2 { color:#fff; font-size:clamp(1.4rem,4vw,3rem); margin:7px 0; letter-spacing:.08em; }
+#nf-dialogo .nf-cine-texto p { margin:0; color:#d4e7f7; }
+#nf-dialogo[data-fase="foto"] .nf-conversacion { display:none; }
+#nf-dialogo[data-fase="foto"] .nf-pie { align-items:center; }
+#nf-dialogo .nf-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+#pantalla-cierre.nf-reconocimiento { text-align:center; }
+#pantalla-cierre .nf-creditos { max-width:680px; margin:1rem auto; padding:clamp(18px,4vw,36px); border:1px solid #4b8eae; background:radial-gradient(ellipse at top,#18384e,#080f1c 65%); color:#cde0f3; border-radius:9px; line-height:1.6; }
+#pantalla-cierre .nf-creditos p { margin:.65rem 0; }
+#pantalla-cierre .nf-creditos h2 { font-size:1.9rem; margin:.4rem 0; color:#fff; }
+#pantalla-cierre .nf-sello { width:70px; height:70px; display:grid; place-items:center; margin:0 auto 1rem; border:2px solid #85e8ff; border-radius:50%; font-size:2.3rem; color:#9aeeff; box-shadow:0 0 28px #52bddd35; }
+#pantalla-cierre .nf-recon-titulo,#pantalla-cierre .nf-credit-label { letter-spacing:.13em; color:#85e8ff; font-weight:bold; }
+#pantalla-cierre .nf-creditos ul { list-style:none; padding:0; margin:1rem 0; }
+#pantalla-cierre .nf-creditos li::before { content:"✓  "; color:#85e8ff; }
+#pantalla-cierre .nf-creditos hr { border:0; border-top:1px solid #37617d; margin:1.4rem 0; }
+#pantalla-cierre .nf-frase,#pantalla-cierre .nf-despedida { color:#9be8ff; font-style:italic; }
+#pantalla-cierre .nf-audio-credit { font-size:.72rem; color:#aec3d4; }
+@keyframes nf-aparece { from{opacity:0;transform:translateY(7px)} to{opacity:1;transform:translateY(0)} }
+@keyframes nf-glitch { 0%{opacity:0;transform:translateX(-3px)} 25%{opacity:.65;transform:translateX(3px)} 100%{opacity:0;transform:translateX(0)} }
+@keyframes nf-temblor { 0%,100%{transform:translateX(0)} 25%{transform:translateX(3px)} 65%{transform:translateX(-3px)} }
+@keyframes nf-flotar { to{background-position:0 -160px,0 -170px} }
+@keyframes nf-zoom { from{transform:scale(1)} to{transform:scale(1.035)} }
+@media(max-width:650px){#nf-dialogo .nf-retrato{inset:18% 0 34%} #nf-dialogo .nf-retrato img{width:min(68vw,34vh)} #nf-dialogo .nf-aviso{top:15%;max-width:75vw} #nf-dialogo .nf-cine-texto{bottom:18%} #nf-dialogo .nf-header{align-items:flex-start} #nf-dialogo #nf-texto{min-height:4.2em}}
+@media(prefers-reduced-motion:reduce){#nf-dialogo *,#nf-dialogo *::before,#nf-dialogo *::after{animation:none!important;transition:none!important}}
+#nf-dialogo[data-color="azul"] .nf-fondo { filter:grayscale(.92) sepia(.62) hue-rotate(155deg) saturate(1.8); }
+#nf-dialogo[data-fase="foto"] .nf-particulas { z-index:3; opacity:.17; }
+#pantalla-cierre.nf-reconocimiento .nf-creditos { animation:nf-aparece .6s ease-out both; }
+@media(prefers-reduced-motion:reduce){#pantalla-cierre.nf-reconocimiento .nf-creditos{animation:none!important}}

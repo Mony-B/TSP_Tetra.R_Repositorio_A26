@@ -4,7 +4,7 @@ monogatari.script({
     Start: [
         fondo("algebra_1"),
         ...guion([
-            ["zepeda", "normal", "¡Hola, muchachos! ¿Qué cuentan?"],
+            ["zepeda", "normal", "¡Hola, jóvenes! ¿Qué cuentan?"],
             ["rey", "normal", "Profe, necesitamos que nos ayude con unas cosas."],
             ["zepeda", "normal", "Sí, claro. A ver, vénganse para acá."],
             ["rafa", "pensando", "¿No le preocupa todo lo que está pasando?"],
@@ -33,7 +33,7 @@ monogatari.script({
             ["zepeda", "normal", "Descartes cuenta cambios de signo en P(x) y P(−x) para acotar raíces positivas y negativas: la cantidad real puede ser menor por un número par. Las cotas superior e inferior delimitan dónde buscar raíces reales."],
             ["rafa", "normal", "Ay, no, matrices."],
             ["mony", "burla", "Ya te espantaste."],
-            ["zepeda", "normal", "No pasa nada, muchachos. Son arreglos de filas y columnas. En programación normalmente los índices empiezan desde cero."],
+            ["zepeda", "normal", "No pasa nada, jóvenes. Son arreglos de filas y columnas. En programación normalmente los índices empiezan desde cero."],
             ["rey", "normal", "Cuadradas, rectangulares, fila..."],
             ["zepeda", "normal", "Identidad: unos en la diagonal y ceros fuera. Opuesta: cambia signos. Transpuesta: intercambia filas y columnas. Simétrica: coincide con su transpuesta."],
             ["rubi", "normal", "Para sumar o restar necesitamos las mismas dimensiones."],
@@ -45,7 +45,7 @@ monogatari.script({
             ["zepeda", "controlado", "No."],
             ["zepeda", "normal", "Hace tiempo empezamos a representar prácticamente todo mediante datos. Hasta las decisiones de las personas."],
             ["rey", "normal", "¿Y qué salió mal?"],
-            ["zepeda", "normal", "Que una persona es mucho más que un número, muchachos."],
+            ["zepeda", "normal", "Que una persona es mucho más que un número, jóvenes."],
             ["zepeda", "normal", "Bueno, vamos con calma. Revisen sus ejercicios y no se desesperen si algo no les sale a la primera."],
             ["mony", "normal", "Muchas gracias, profe."],
             ["zepeda", "normal", "Ánimo, jóvenes. Ustedes pueden."]

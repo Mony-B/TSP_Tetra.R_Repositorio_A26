@@ -4,3 +4,22 @@
 #recode-apoyo{position:fixed;z-index:75;top:62px;left:12px;width:min(275px,27vw);box-sizing:border-box;background:#100e17ee;border:1px solid #466c85;border-radius:6px;color:#e9e7f1;padding:10px;pointer-events:none;font:clamp(10px,1.1vw,14px)/1.4 'Courier New',monospace;box-shadow:0 4px 16px #0008}
 .recode-apoyo-titulo{font-size:.9em;letter-spacing:.06em;color:#8bd7ff;border-bottom:1px solid #385063;padding-bottom:5px;margin-bottom:6px}#recode-apoyo svg{display:block;width:100%;height:auto;max-height:18vh}#recode-apoyo pre{margin:0;white-space:pre-wrap;color:#cceaff;font:inherit}#recode-apoyo small{display:block;margin-top:5px;color:#a9c4d6;font-size:.88em}#recode-apoyo table{width:100%;border-collapse:collapse;font-size:.8em;text-align:center}#recode-apoyo th,#recode-apoyo td{padding:2px;border-bottom:1px solid #3b4656}#recode-apoyo th{color:#8bd7ff}
 @media(max-width:650px){#recode-lectura{width:32vw;font-size:10px}#recode-apoyo{top:58px;left:6px;width:min(43vw,220px);padding:6px;font-size:10px}#recode-apoyo svg{max-height:14vh}}
+
+/* Ocultar menú inferior de Monogatari */
+quick-menu,
+[data-component="quick-menu"] {
+    display: none !important;
+}
+
+/* Fondo y contraste de los ejemplos educativos */
+pre,
+pre code {
+    background-color: #10131c !important;
+    color: #a8dcff !important;
+}
+
+pre {
+    border-radius: 6px;
+    padding: 12px;
+    text-align: left;
+}

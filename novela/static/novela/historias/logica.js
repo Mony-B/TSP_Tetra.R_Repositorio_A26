@@ -7,7 +7,7 @@ monogatari.script({
             ["vanessa","normal","¡Hola, chicos! Qué bueno que llegaron."],
             ["rubi","normal","Maestra, ¿cómo está? Trajimos al alumno del que le hablamos."],
             ["vanessa","normal","¡Ah, muy bien! ¿Ya pensaron por dónde empezar?"],
-            ["rafa","normal","Pues... por eso venimos con usted, profe."],
+            ["rafa","normal","Pues... por eso venimos con usted, maestra."],
             ["vanessa","normal","Vamos por partes. Necesitamos un algoritmo: pasos precisos, ordenados y finitos. Recibimos datos, los procesamos y obtenemos un resultado."],
             ["rey","normal","Primero revisamos cuáles equipos sirven. ¿Los agrupamos?"],
             ["vanessa","normal","Sí. Un conjunto es una colección sin repetidos y sin importar el orden. Si A = {1, 2, 3}, su cardinalidad es 3."],
@@ -19,7 +19,7 @@ monogatari.script({
             ["rey","duda","Si tienen los mismos elementos, aunque estén en otro orden, son iguales. ¿Cómo sabemos cuáles nos sirven?"],
             ["vanessa","normal","Imaginen dos círculos de Venn dentro de U. Su cruce es la intersección {3}; la unión reúne ambos círculos: {1, 2, 3, 4, 5}."],
             ["vanessa","normal","A − B deja {1, 2}. La diferencia simétrica deja {1, 2, 4, 5}, sin el cruce. El complemento de A es todo lo de U que está fuera de A: {4, 5, 6}."],
-            ["rafa","pensando","Profe, ¿y cuáles de esos controla el Kernel?"],
+            ["rafa","pensando","maestra, ¿y cuáles de esos controla el Kernel?"],
             "Vanessa mira hacia la puerta antes de responder.",
             ["vanessa","seria","Son datos de ejemplo, Rafa. No necesitamos consultar información real de los alumnos."],
             ["mony","burla","Ay, Rafa, disimula tantito."],
@@ -48,7 +48,7 @@ monogatari.script({
             ["rubi","duda","¿A qué sistema se refiere, maestra?"],
             "El monitor se enciende sin que nadie lo toque.",
             ["vanessa","normal","Bueno, chicos. Ya saben por dónde empezar. Practiquen con los retos y revisen sus resultados antes del examen."],
-            ["rubi","normal","Gracias, profe. Vamos."]
+            ["rubi","normal","Gracias, maestra. Vamos."]
         ]),
         terminarNovela()
     ]
